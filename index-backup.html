@@ -1,0 +1,1552 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8f7">
+  <meta name="description" content="Pink brings people together to give and receive a little help.">
+  <title>Pink — A little help goes a long way</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #30272c;
+      --muted: #75666d;
+      --pink: #d94f79;
+      --pink-dark: #b93660;
+      --rose: #f9dbe4;
+      --cream: #fff8f7;
+      --white: #fffdfc;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; }
+
+    .page-shell {
+      min-height: 100vh;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 83% 12%, rgba(249, 219, 228, .72), transparent 30rem),
+        var(--cream);
+    }
+
+    .topbar {
+      width: min(1120px, calc(100% - 48px));
+      height: 88px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -.06em;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--pink);
+      color: white;
+      font-size: 1rem;
+      letter-spacing: 0;
+      box-shadow: 0 5px 12px rgba(185, 54, 96, .2);
+    }
+
+    .top-note {
+      color: var(--muted);
+      font-size: .9rem;
+      font-weight: 600;
+    }
+
+    .top-nav { display: flex; align-items: center; gap: 18px; }
+    .top-nav-link { padding: 8px 13px; border: 1px solid #ead9de; border-radius: 999px; background: rgba(255, 253, 252, .8); color: var(--pink-dark); text-decoration: none; font-size: .84rem; font-weight: 750; }
+    .top-nav-link:hover { background: #fff1f5; border-color: #dfbdc9; }
+
+    main { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+
+    .hero {
+      min-height: 610px;
+      display: grid;
+      grid-template-columns: 1.06fr .94fr;
+      align-items: center;
+      gap: 40px;
+      padding: 25px 0 65px;
+    }
+
+    .hero-copy { position: relative; z-index: 1; padding: 28px 0; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 20px;
+      color: var(--pink-dark);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before { content: ""; width: 24px; height: 2px; border-radius: 3px; background: var(--pink); }
+
+    h1 {
+      max-width: 620px;
+      margin: 0;
+      font-size: clamp(3.2rem, 6vw, 5.65rem);
+      line-height: .99;
+      letter-spacing: -.075em;
+      font-weight: 750;
+    }
+
+    h1 span { color: var(--pink); }
+
+    .intro {
+      max-width: 460px;
+      margin: 25px 0 30px;
+      color: var(--muted);
+      font-size: 1.12rem;
+      line-height: 1.75;
+    }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .button {
+      min-height: 52px;
+      padding: 0 23px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 1px solid transparent;
+      border-radius: 15px;
+      text-decoration: none;
+      font-size: .96rem;
+      font-weight: 750;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+
+    .button:hover { transform: translateY(-2px); }
+    .button:focus-visible, .brand:focus-visible { outline: 3px solid #8e3152; outline-offset: 4px; }
+
+    .button-primary { background: var(--pink); color: white; box-shadow: 0 9px 20px rgba(185, 54, 96, .2); }
+    .button-primary:hover { background: var(--pink-dark); box-shadow: 0 12px 24px rgba(185, 54, 96, .25); }
+    .button-secondary { border-color: #ead9de; background: rgba(255, 253, 252, .8); color: var(--ink); }
+    .button-secondary:hover { background: white; box-shadow: 0 8px 20px rgba(63, 35, 47, .08); }
+
+    .button-arrow { font-size: 1.15rem; line-height: 1; }
+
+    .trust-note { margin: 22px 0 0; color: #8c7d83; font-size: .83rem; }
+    .trust-note span { color: var(--pink); }
+
+    .art-wrap { position: relative; min-height: 440px; display: grid; place-items: center; }
+
+    .art-halo {
+      position: absolute;
+      width: min(100%, 430px);
+      aspect-ratio: 1;
+      border-radius: 48% 52% 57% 43% / 49% 44% 56% 51%;
+      background: linear-gradient(145deg, #f8d7e1, #f5c8d6 55%, #fbe5e7);
+      transform: rotate(-8deg);
+    }
+
+    .art-card {
+      position: relative;
+      width: min(78%, 315px);
+      min-height: 350px;
+      padding: 30px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255,255,255,.8);
+      border-radius: 28px;
+      background: rgba(255, 253, 252, .82);
+      text-align: center;
+      box-shadow: 0 24px 65px rgba(111, 55, 74, .13);
+      backdrop-filter: blur(10px);
+      transform: rotate(3deg);
+    }
+
+    .heart {
+      width: 116px;
+      height: 116px;
+      margin-bottom: 25px;
+      display: grid;
+      place-items: center;
+      border-radius: 36px;
+      background: #fde8ed;
+      color: var(--pink);
+      font-size: 4rem;
+      line-height: 1;
+      transform: rotate(-5deg);
+    }
+
+    .art-card strong { font-size: 1.2rem; letter-spacing: -.03em; }
+    .art-card p { max-width: 220px; margin: 8px 0 0; color: var(--muted); font-size: .93rem; }
+
+    .floating-note {
+      position: absolute;
+      padding: 12px 16px;
+      border: 1px solid #f2e2e5;
+      border-radius: 14px;
+      background: var(--white);
+      box-shadow: 0 12px 30px rgba(92, 48, 63, .1);
+      color: var(--ink);
+      font-size: .83rem;
+      font-weight: 700;
+    }
+
+    .note-one { top: 76px; left: 0; transform: rotate(-5deg); }
+    .note-two { right: 0; bottom: 73px; transform: rotate(4deg); }
+    .floating-note span { margin-right: 6px; }
+
+    .help-options {
+      padding: 55px 0 75px;
+      border-top: 1px solid #f0e3e5;
+    }
+
+    .companionship-section { scroll-margin-top: 22px; padding: 58px 0 64px; border-top: 1px solid #f0e3e5; }
+    .companionship-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 25px; }
+    .companionship-heading .eyebrow { margin-bottom: 12px; }
+    .companionship-heading h2 { margin: 0; font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.1; letter-spacing: -.065em; }
+    .companionship-heading > p { max-width: 390px; margin: 0 0 3px; color: var(--muted); font-size: .9rem; }
+    .companion-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .companion-card { min-width: 0; padding: 22px; display: flex; flex-direction: column; border: 1px solid #f0e0e4; border-radius: 21px; background: rgba(255, 253, 252, .9); box-shadow: 0 13px 34px rgba(111, 55, 74, .06); }
+    .companion-card-header { display: flex; align-items: center; gap: 13px; }
+    .companion-avatar { width: 50px; height: 50px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 17px; background: #f9dbe4; color: var(--pink-dark); font-weight: 850; }
+    .companion-card h3 { margin: 0; font-size: 1.08rem; letter-spacing: -.025em; }
+    .companion-role { display: inline-flex; margin-top: 3px; color: var(--pink-dark); font-size: .72rem; font-weight: 800; }
+    .companion-demo-label { margin: 16px 0 0; color: #8c7d83; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .companion-intro { margin: 5px 0 0; color: var(--muted); font-size: .88rem; line-height: 1.65; }
+    .companion-card-meta { margin-top: 14px; display: grid; gap: 10px; }
+    .companion-meta-line { margin: 0; color: var(--muted); font-size: .8rem; }
+    .companion-meta-line strong { color: var(--ink); }
+    .companion-card .button { width: 100%; min-height: 46px; margin-top: auto; padding: 0 14px; cursor: pointer; font-family: inherit; font-size: .88rem; }
+    .companion-card .companion-card-meta + .button { margin-top: 19px; }
+    .companion-detail-role { display: inline-flex; margin-top: 10px; padding: 6px 10px; border-radius: 999px; background: #fce9ee; color: #8f5367; font-size: .78rem; font-weight: 750; }
+    .companion-detail-block { margin-top: 20px; }
+    .companion-detail-block h3 { margin: 0 0 5px; font-size: .92rem; }
+    .companion-detail-block p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .companion-disclaimer { margin: 22px 0 0; padding: 13px 15px; border: 1px solid #f0e0e4; border-radius: 14px; background: #fff; color: #78666d; font-size: .8rem; }
+    .companion-detail-actions { margin-top: 20px; display: grid; gap: 10px; }
+    .companion-detail-actions .button { width: 100%; cursor: pointer; font-family: inherit; }
+    .companion-detail-actions .button[hidden] { display: none; }
+    .companion-connect-status { margin: 12px 0 0; color: var(--pink-dark); font-size: .84rem; font-weight: 700; }
+    .companion-chat-note { margin: 12px 0 0; color: var(--muted); font-size: .82rem; }
+    .companion-chat-messages { max-height: min(42vh, 360px); min-height: 170px; margin-top: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; border: 1px solid #f0e0e4; border-radius: 17px; background: rgba(255, 255, 255, .72); }
+    .companion-chat-message { width: fit-content; max-width: 88%; padding: 10px 13px; border: 1px solid #f0e3e5; border-radius: 14px 14px 14px 5px; background: #fff; }
+    .companion-chat-message.is-you { align-self: flex-end; border-color: #efcbd7; border-radius: 14px 14px 5px 14px; background: #fff0f5; }
+    .companion-chat-sender { display: block; margin-bottom: 3px; color: var(--pink-dark); font-size: .7rem; font-weight: 800; }
+    .companion-chat-message p { margin: 0; color: var(--ink); font-size: .88rem; line-height: 1.5; overflow-wrap: anywhere; white-space: pre-wrap; }
+    .companion-chat-form { margin-top: 15px; display: grid; gap: 9px; }
+    .companion-chat-form label { font-size: .84rem; font-weight: 750; }
+    .companion-chat-form textarea { width: 100%; min-height: 76px; padding: 11px 13px; border: 1px solid #e8d8dd; border-radius: 12px; background: #fff; color: var(--ink); font: inherit; font-size: .92rem; resize: vertical; }
+    .companion-chat-form textarea:focus { outline: 3px solid rgba(217, 79, 121, .16); border-color: var(--pink); }
+    .companion-chat-form .button { min-height: 46px; justify-self: start; cursor: pointer; font-family: inherit; }
+
+    .section-heading { max-width: 580px; margin: 0 auto 30px; text-align: center; }
+    .section-heading h2 { margin: 0; font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -.06em; line-height: 1.1; }
+    .section-heading p { margin: 12px 0 0; color: var(--muted); }
+
+    .option-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+
+    .option {
+      scroll-margin-top: 24px;
+      min-height: 190px;
+      padding: 27px;
+      border: 1px solid #f0e3e5;
+      border-radius: 22px;
+      background: rgba(255, 253, 252, .78);
+    }
+
+    .option-icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 14px; background: #fde8ed; font-size: 1.2rem; }
+    .option h3 { margin: 15px 0 5px; font-size: 1.15rem; letter-spacing: -.03em; }
+    .option p { max-width: 390px; margin: 0; color: var(--muted); font-size: .94rem; }
+
+    .request-section {
+      scroll-margin-top: 20px;
+      padding: 58px 0 68px;
+      border-top: 1px solid #f0e3e5;
+    }
+
+    .request-layout {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 38px;
+      align-items: start;
+    }
+
+    .request-intro { padding: 16px 0; }
+    .request-intro .eyebrow { margin-bottom: 15px; }
+    .request-intro h2 { max-width: 390px; margin: 0; font-size: clamp(2.2rem, 4vw, 3.15rem); line-height: 1.05; letter-spacing: -.07em; }
+    .request-intro > p { max-width: 380px; margin: 16px 0 0; color: var(--muted); }
+
+    .privacy-note {
+      max-width: 360px;
+      margin-top: 26px;
+      padding: 15px 17px;
+      border: 1px solid #f1e1e5;
+      border-radius: 16px;
+      background: rgba(255, 253, 252, .72);
+      color: #76676d;
+      font-size: .84rem;
+    }
+
+    .privacy-note strong { display: block; margin-bottom: 3px; color: var(--ink); }
+
+    .request-panel {
+      padding: clamp(22px, 4vw, 34px);
+      border: 1px solid #f0e3e5;
+      border-radius: 24px;
+      background: rgba(255, 253, 252, .9);
+      box-shadow: 0 18px 45px rgba(111, 55, 74, .08);
+    }
+
+    .request-panel h3 { margin: 0 0 22px; font-size: 1.25rem; letter-spacing: -.035em; }
+    .field { margin-top: 17px; }
+    .field label { display: block; margin-bottom: 7px; font-size: .88rem; font-weight: 750; }
+    .field label span { color: #8c7d83; font-weight: 500; }
+
+    .field input, .field textarea, .field select {
+      width: 100%;
+      border: 1px solid #e8d8dd;
+      border-radius: 12px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-size: .95rem;
+      outline: none;
+      transition: border-color .18s ease, box-shadow .18s ease;
+    }
+
+    .field input, .field select { min-height: 48px; padding: 0 13px; }
+    .field textarea { min-height: 135px; padding: 12px 13px; resize: vertical; }
+    .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--pink); box-shadow: 0 0 0 3px rgba(217, 79, 121, .12); }
+    .field input::placeholder, .field textarea::placeholder { color: #aa9ba1; }
+
+    .amount-row { display: grid; grid-template-columns: minmax(0, 1fr) 130px; gap: 10px; }
+    .field-hint { margin: 7px 0 0; color: #8c7d83; font-size: .78rem; }
+    .form-actions { display: flex; align-items: center; gap: 15px; margin-top: 23px; }
+    .form-actions .button { cursor: pointer; font-family: inherit; }
+    .reset-button { padding: 8px 0; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: .88rem; cursor: pointer; }
+    .reset-button:hover { color: var(--pink-dark); }
+
+    .request-results { margin-top: 22px; }
+    .request-results:empty { display: none; }
+    .result-card { padding: 20px; border: 1px solid #f0d5de; border-radius: 18px; background: #fff5f7; animation: appear .25s ease-out; }
+    .result-topline { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+    .result-label { margin: 0 0 4px; color: var(--pink-dark); font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .result-card h4 { margin: 0; font-size: 1.08rem; line-height: 1.3; overflow-wrap: anywhere; }
+    .result-amount { flex: 0 0 auto; color: var(--pink-dark); font-size: 1.1rem; font-weight: 800; }
+    .result-card > p { margin: 12px 0 0; color: var(--muted); font-size: .9rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .result-status { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid #efd8df; color: #78666d; font-size: .78rem; }
+    @keyframes appear { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .feed-section { padding: 58px 0 62px; border-top: 1px solid #f0e3e5; }
+    .feed-heading { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 25px; }
+    .feed-heading .eyebrow { margin-bottom: 12px; }
+    .feed-heading h2 { margin: 0; font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.1; letter-spacing: -.065em; }
+    .feed-heading p { max-width: 340px; margin: 0 0 3px; color: var(--muted); font-size: .9rem; }
+    .feed-counter { margin: 0 0 14px; color: #8c5266; font-size: .84rem; font-weight: 750; }
+    .feed-status { min-height: 0; margin: 0; color: var(--pink-dark); font-size: .88rem; font-weight: 700; }
+    .feed-status:not(:empty) { margin: -8px 0 18px; }
+    .feed-status.is-match { padding: 13px 16px; border: 1px solid #edcbd6; border-radius: 14px; background: #fff2f6; color: #963655; }
+    .feed-status.is-pass { padding: 11px 14px; border: 1px solid #eee2e5; border-radius: 14px; background: rgba(255, 253, 252, .8); color: #75666d; }
+    .feed-status.is-withdrawn { padding: 11px 14px; border: 1px solid #eee2e5; border-radius: 14px; background: #fff; color: #75666d; }
+    .request-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .sample-card {
+      min-width: 0;
+      min-height: 280px;
+      padding: 22px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #f0e0e4;
+      border-radius: 21px;
+      background: rgba(255, 253, 252, .9);
+      box-shadow: 0 12px 32px rgba(111, 55, 74, .055);
+      transition: transform .18s ease, box-shadow .18s ease, opacity .2s ease;
+      touch-action: pan-y pinch-zoom;
+      overscroll-behavior-x: contain;
+      cursor: pointer;
+    }
+    .sample-card:hover { transform: translateY(-3px); box-shadow: 0 17px 38px rgba(111, 55, 74, .1); }
+    .sample-card.is-helping { border-color: #eab7c8; background: linear-gradient(150deg, #fff9fa, #fff0f4); }
+    .sample-card::before, .sample-card::after {
+      position: absolute;
+      z-index: 2;
+      top: 20px;
+      padding: 6px 10px;
+      border: 2px solid currentColor;
+      border-radius: 8px;
+      font-size: .75rem;
+      font-weight: 850;
+      letter-spacing: .08em;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .08s linear;
+    }
+    .sample-card::before { content: "♥ INTERESTED"; right: 18px; color: #b93660; transform: rotate(7deg); }
+    .sample-card::after { content: "PASS"; left: 18px; color: #796b71; transform: rotate(-7deg); }
+    .sample-card.swipe-right::before, .sample-card.swipe-left::after { opacity: var(--swipe-opacity, 0); }
+    .sample-card.is-dragging { transition: none; cursor: grabbing; user-select: none; transform: translate3d(var(--swipe-x, 0px), 0, 0) rotate(var(--swipe-rotate, 0deg)); }
+    .sample-card.is-removing { z-index: 3; pointer-events: none; }
+    .sample-card.exit-right { transform: translate3d(120vw, -12px, 0) rotate(18deg); opacity: 0; }
+    .sample-card.exit-left { transform: translate3d(-120vw, -12px, 0) rotate(-18deg); opacity: 0; }
+    .sample-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .sample-category { color: var(--pink-dark); font-size: .7rem; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
+    .sample-badge { padding: 4px 9px; border-radius: 999px; background: #fce9ee; color: #8f5367; font-size: .68rem; font-weight: 750; }
+    .sample-badge.is-potential { background: #f7dce5; color: #933752; }
+    .sample-badge.is-passed, .sample-badge.is-withdrawn { background: #f1ebed; color: #786970; }
+    .sample-card h3 { margin: 17px 0 7px; font-size: 1.16rem; line-height: 1.25; letter-spacing: -.035em; }
+    .sample-description { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.65; }
+    .sample-bottom { margin-top: auto; padding-top: 20px; }
+    .sample-amount { margin-bottom: 14px; color: var(--pink-dark); font-size: 1.3rem; font-weight: 800; letter-spacing: -.03em; }
+    .sample-amount span { color: #8c7d83; font-size: .75rem; font-weight: 600; letter-spacing: 0; }
+    .sample-actions { display: grid; grid-template-columns: 1fr auto; gap: 9px; }
+    .sample-actions { grid-template-columns: 1fr 1fr; }
+    .sample-actions .offer-button { grid-column: 1 / -1; }
+    .sample-actions button { min-height: 43px; padding: 0 14px; border-radius: 12px; font: inherit; font-size: .83rem; font-weight: 750; cursor: pointer; transition: background .18s ease, transform .18s ease, border-color .18s ease; }
+    .sample-actions button:hover { transform: translateY(-1px); }
+    .offer-button { border: 1px solid var(--pink); background: var(--pink); color: #fff; }
+    .offer-button:hover { border-color: var(--pink-dark); background: var(--pink-dark); }
+    .offer-button:disabled { border-color: #d9a7b7; background: #d9a7b7; cursor: default; transform: none; }
+    .pass-button { border: 1px solid #ead9de; background: #fffdfc; color: var(--muted); }
+    .pass-button:hover { border-color: #d8bdc6; background: #fff8f9; }
+    .details-button { border: 1px solid #ead9de; background: #fffdfc; color: var(--ink); }
+    .details-button:hover { border-color: #d8bdc6; background: #fff8f9; }
+    .card-feedback { margin: 12px 0 0; color: #795562; font-size: .76rem; line-height: 1.45; }
+    .feed-empty { padding: 34px 20px; border: 1px solid #f1dce3; border-radius: 21px; background: linear-gradient(135deg, #fffafb, #fff1f5); text-align: center; }
+    .feed-empty[hidden] { display: none; }
+    .feed-empty .button[hidden] { display: none; }
+    .feed-empty p { margin: 0 0 16px; color: var(--pink-dark); font-size: 1.1rem; font-weight: 750; }
+    .feed-empty .button { min-height: 46px; cursor: pointer; font-family: inherit; }
+
+    .detail-dialog {
+      width: min(100% - 28px, 650px);
+      max-width: none;
+      max-height: min(90vh, 820px);
+      padding: 0;
+      overflow: auto;
+      border: 0;
+      border-radius: 26px;
+      background: transparent;
+      color: var(--ink);
+      box-shadow: 0 28px 90px rgba(48, 22, 34, .28);
+    }
+    .detail-dialog::backdrop { background: rgba(48, 31, 39, .45); backdrop-filter: blur(5px); }
+    .detail-panel { padding: clamp(22px, 5vw, 38px); border: 1px solid rgba(255,255,255,.8); border-radius: 26px; background: linear-gradient(145deg, #fffdfc, #fff7f8); }
+    .detail-back { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 13px; border: 1px solid #ead9de; border-radius: 12px; background: #fff; color: var(--ink); font: inherit; font-size: .86rem; font-weight: 750; cursor: pointer; }
+    .detail-back:hover { background: #fff1f5; border-color: #dfbdc9; }
+    .detail-label { margin: 24px 0 8px; color: var(--pink-dark); font-size: .74rem; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
+    .detail-panel h2 { margin: 0; font-size: clamp(1.9rem, 5vw, 2.8rem); line-height: 1.08; letter-spacing: -.065em; }
+    .detail-description { margin: 17px 0 0; color: var(--muted); font-size: 1rem; line-height: 1.75; white-space: pre-wrap; }
+    .detail-category { display: inline-flex; margin-top: 20px; padding: 7px 11px; border-radius: 999px; background: #fce9ee; color: #8f5367; font-size: .78rem; font-weight: 750; }
+    .detail-amount { margin-top: 22px; padding: 18px 20px; border: 1px solid #f0dbe2; border-radius: 17px; background: #fff; }
+    .detail-amount span { display: block; color: var(--muted); font-size: .78rem; font-weight: 650; }
+    .detail-amount strong { display: block; margin-top: 3px; color: var(--pink-dark); font-size: 1.65rem; letter-spacing: -.04em; }
+    .detail-status { margin: 16px 0 0; padding: 12px 14px; border: 1px solid #edcbd6; border-radius: 13px; background: #fff2f6; color: #963655; font-size: .84rem; font-weight: 700; }
+    .detail-status.is-neutral { border-color: #eee2e5; background: #fff; color: var(--muted); }
+    .fictional-profile { margin-top: 22px; padding-top: 20px; display: flex; align-items: center; gap: 13px; border-top: 1px solid #f0e3e5; }
+    .profile-avatar { width: 48px; height: 48px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 17px; background: #f9dbe4; color: var(--pink-dark); font-size: 1rem; font-weight: 850; }
+    .profile-name { margin: 0; font-size: .95rem; font-weight: 800; }
+    .profile-note { margin: 2px 0 0; color: var(--muted); font-size: .78rem; }
+    .detail-demo-note { margin: 18px 0 0; color: #8c7d83; font-size: .78rem; }
+    .detail-actions { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .detail-actions .button { cursor: pointer; font-family: inherit; }
+    .detail-actions .button[hidden] { display: none; }
+    .withdraw-confirm { margin-top: 16px; padding: 16px; border: 1px solid #e8c8d3; border-radius: 16px; background: #fff2f6; }
+    .withdraw-confirm[hidden] { display: none; }
+    .withdraw-confirm p { margin: 0; color: #744e5c; font-size: .88rem; }
+    .withdraw-confirm-actions { margin-top: 13px; display: flex; flex-wrap: wrap; gap: 9px; }
+    .withdraw-confirm-actions button { min-height: 42px; padding: 0 14px; border: 1px solid #ead9de; border-radius: 12px; background: #fff; color: var(--ink); font: inherit; font-size: .84rem; font-weight: 750; cursor: pointer; }
+    .withdraw-confirm-actions .confirm-withdraw { border-color: #bd496c; background: #bd496c; color: #fff; }
+    .withdraw-confirm-actions .confirm-withdraw:hover { border-color: #a93659; background: #a93659; }
+
+    .activity-section { padding: 58px 0 64px; border-top: 1px solid #f0e3e5; }
+    .activity-heading { margin-bottom: 24px; }
+    .activity-heading .eyebrow { margin-bottom: 12px; }
+    .activity-heading h2 { margin: 0; font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.1; letter-spacing: -.065em; }
+    .activity-heading > p { max-width: 570px; margin: 10px 0 0; color: var(--muted); font-size: .92rem; }
+    .activity-browse { margin-top: 15px; min-height: 45px; }
+    .activity-columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .activity-group { min-width: 0; padding: 21px; border: 1px solid #f0e0e4; border-radius: 21px; background: rgba(255, 253, 252, .85); }
+    .activity-group-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .activity-group-heading h3 { margin: 0; font-size: 1.08rem; letter-spacing: -.025em; }
+    .activity-count { min-width: 30px; height: 30px; padding: 0 9px; display: grid; place-items: center; border-radius: 999px; background: #fce9ee; color: var(--pink-dark); font-size: .78rem; font-weight: 800; }
+    .activity-list { display: grid; gap: 9px; }
+    .activity-item { width: 100%; padding: 13px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid #f0e3e5; border-radius: 14px; background: #fff; color: var(--ink); text-align: left; font: inherit; cursor: pointer; transition: border-color .18s ease, transform .18s ease, background .18s ease; }
+    .activity-item:hover { transform: translateY(-1px); border-color: #e6bac9; background: #fff9fa; }
+    .activity-item-copy { min-width: 0; display: grid; gap: 4px; }
+    .activity-item-title { overflow: hidden; font-size: .86rem; font-weight: 750; text-overflow: ellipsis; white-space: nowrap; }
+    .activity-item-status { color: #8c7d83; font-size: .73rem; }
+    .activity-item-amount { flex: 0 0 auto; color: var(--pink-dark); font-size: .9rem; font-weight: 800; }
+    .activity-empty { padding: 18px 14px; border: 1px dashed #e9d5dc; border-radius: 14px; color: var(--muted); font-size: .83rem; text-align: center; }
+    .activity-empty[hidden] { display: none; }
+
+    footer { padding: 24px; border-top: 1px solid #f0e3e5; color: #8c7d83; text-align: center; font-size: .82rem; }
+
+    @media (max-width: 760px) {
+      .topbar { width: min(100% - 36px, 560px); height: 72px; }
+      main { width: min(100% - 36px, 560px); }
+      .topbar { gap: 12px; }
+      .top-note { display: none; }
+      .top-nav-link { padding: 7px 11px; font-size: .8rem; }
+      .hero { grid-template-columns: 1fr; gap: 10px; padding: 44px 0 50px; }
+      .hero-copy { padding: 0; }
+      h1 { max-width: 540px; font-size: clamp(3.25rem, 13vw, 5rem); }
+      .intro { margin-top: 19px; font-size: 1.02rem; }
+      .art-wrap { min-height: 370px; margin-top: 3px; }
+      .art-halo { width: min(82vw, 350px); }
+      .art-card { width: min(72%, 270px); min-height: 300px; padding: 24px; }
+      .heart { width: 95px; height: 95px; font-size: 3.3rem; }
+      .note-one { top: 49px; left: 2%; }
+      .note-two { right: 1%; bottom: 42px; }
+      .feed-section { padding: 44px 0 48px; }
+      .feed-heading { align-items: flex-start; flex-direction: column; gap: 10px; }
+      .request-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .companionship-section { padding: 44px 0 50px; }
+      .companionship-heading { align-items: flex-start; flex-direction: column; gap: 10px; }
+      .companion-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .companion-card { padding: 18px; }
+      .sample-card { min-height: 290px; padding: 18px; }
+      .activity-section { padding: 44px 0 50px; }
+      .activity-columns { grid-template-columns: 1fr; }
+      .request-section { padding: 44px 0 52px; }
+      .request-layout { grid-template-columns: 1fr; gap: 23px; }
+      .request-intro { padding: 0; }
+      .request-intro h2 { max-width: 520px; }
+      .privacy-note { max-width: none; margin-top: 18px; }
+      .help-options { padding: 44px 0 55px; }
+      .option-grid { grid-template-columns: 1fr; gap: 12px; }
+      .option { min-height: 0; }
+    }
+
+    @media (max-width: 390px) {
+      .actions { display: grid; grid-template-columns: 1fr; }
+      .button { width: 100%; }
+      .top-note { max-width: 125px; text-align: right; }
+      .art-wrap { min-height: 330px; }
+      .art-card { min-height: 270px; }
+      .floating-note { padding: 10px 12px; font-size: .75rem; }
+      .request-grid { grid-template-columns: 1fr; }
+      .sample-card { min-height: 0; padding: 20px; }
+      .companion-grid { grid-template-columns: 1fr; }
+      .companion-card { padding: 20px; }
+      .sample-bottom { padding-top: 16px; }
+      .detail-dialog { width: calc(100% - 20px); max-height: 94vh; border-radius: 21px; }
+      .detail-panel { border-radius: 21px; }
+      .detail-actions { display: grid; grid-template-columns: 1fr; }
+      .detail-actions .button { width: 100%; }
+      .withdraw-confirm-actions { display: grid; grid-template-columns: 1fr; }
+      .amount-row { grid-template-columns: minmax(0, 1fr) 115px; }
+      .form-actions { align-items: flex-start; flex-direction: column; gap: 8px; }
+      .form-actions .button { width: 100%; }
+      .reset-button { padding: 6px 0; }
+      .result-topline { flex-direction: column; gap: 7px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Pink home">
+        <span class="brand-mark" aria-hidden="true">p</span>
+        <span>pink</span>
+      </a>
+      <span class="top-note">Small acts. Stronger community.</span>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a class="top-nav-link" href="#companionship">Companionship</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">A community that cares</p>
+          <h1 id="hero-title">A little help can go <span>a long way.</span></h1>
+          <p class="intro">Some days we need a hand. Other days, we can lend one. Pink brings people together to make both feel a little easier.</p>
+          <div class="actions">
+            <a class="button button-primary" href="#request-help">Get Help <span class="button-arrow" aria-hidden="true">→</span></a>
+            <a class="button button-secondary" href="#request-feed">Offer Help <span class="button-arrow" aria-hidden="true">↗</span></a>
+          </div>
+          <p class="trust-note"><span aria-hidden="true">♥</span> Kindness starts right where you are.</p>
+        </div>
+
+        <div class="art-wrap" aria-label="An illustration celebrating community and kindness" role="img">
+          <div class="art-halo" aria-hidden="true"></div>
+          <div class="floating-note note-one" aria-hidden="true"><span>☀️</span> Here for each other</div>
+          <div class="art-card" aria-hidden="true">
+            <div class="heart">♥</div>
+            <strong>Good things grow together</strong>
+            <p>A kind word, a helping hand, a brighter day.</p>
+          </div>
+          <div class="floating-note note-two" aria-hidden="true"><span>✦</span> Every bit matters</div>
+        </div>
+      </section>
+
+      <section class="feed-section" aria-labelledby="feed-title">
+        <div class="feed-heading">
+          <div>
+            <p class="eyebrow">A little kindness goes a long way</p>
+            <h2 id="feed-title">Requests from the community</h2>
+          </div>
+          <p>Browse fictional requests. Swipe right to help, left to pass, or use the buttons.</p>
+        </div>
+        <p class="feed-status" id="feed-status" role="status" aria-live="polite"></p>
+        <p class="feed-counter" id="feed-counter" aria-live="polite">3 requests to explore</p>
+        <div class="request-grid" id="request-feed">
+          <article class="sample-card" data-request-id="groceries" data-title="A little help with groceries" data-category="Everyday essentials" data-amount="45" data-currency="GBP" data-description="I’m between paychecks this week and could use a hand with a few basics for the kitchen. I’m making a simple meal plan and asking for help with fresh food, milk, and pantry staples to get through the next few days. Thank you for taking a moment to read my request." data-requester="Alex Morgan" data-profile="Fictional community member · Loves trying new recipes" data-initials="AM">
+            <div class="sample-meta"><span class="sample-category">Everyday essentials</span><span class="sample-badge">Sample request</span></div>
+            <h3>A little help with groceries</h3>
+            <p class="sample-description">I’m between paychecks this week and could use a hand with a few basics for the kitchen.</p>
+            <div class="sample-bottom">
+              <div class="sample-amount">£45 <span>needed</span></div>
+              <div class="sample-actions">
+                <button class="offer-button" type="button">Offer Help</button>
+                <button class="pass-button" type="button">Pass</button>
+                <button class="details-button" type="button" aria-label="View details for A little help with groceries">View details</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="sample-card" data-request-id="travel" data-title="Travel to a new opportunity" data-category="Getting around" data-amount="32" data-currency="GBP" data-description="I have a few job interviews coming up and a little help with bus fares would mean a lot. The interviews are across town over the next two weeks, and covering the travel would help me get there prepared and on time. I appreciate any encouragement along the way." data-requester="Jamie Patel" data-profile="Fictional community member · Enjoys weekend walks" data-initials="JP">
+            <div class="sample-meta"><span class="sample-category">Getting around</span><span class="sample-badge">Sample request</span></div>
+            <h3>Travel to a new opportunity</h3>
+            <p class="sample-description">I have a few job interviews coming up and a little help with bus fares would mean a lot.</p>
+            <div class="sample-bottom">
+              <div class="sample-amount">£32 <span>needed</span></div>
+              <div class="sample-actions">
+                <button class="offer-button" type="button">Offer Help</button>
+                <button class="pass-button" type="button">Pass</button>
+                <button class="details-button" type="button" aria-label="View details for Travel to a new opportunity">View details</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="sample-card" data-request-id="home" data-title="Making a new place feel like home" data-category="A fresh start" data-amount="78" data-currency="GBP" data-description="I’ve just moved into a small flat and am hoping to find a warm blanket and a few household basics. I have the essentials covered, but a little support with these last items would make the space feel much more comfortable as I settle in. Thanks for considering it." data-requester="Riley Chen" data-profile="Fictional community member · Plant parent and music fan" data-initials="RC">
+            <div class="sample-meta"><span class="sample-category">A fresh start</span><span class="sample-badge">Sample request</span></div>
+            <h3>Making a new place feel like home</h3>
+            <p class="sample-description">I’ve just moved into a small flat and am hoping to find a warm blanket and a few household basics.</p>
+            <div class="sample-bottom">
+              <div class="sample-amount">£78 <span>needed</span></div>
+              <div class="sample-actions">
+                <button class="offer-button" type="button">Offer Help</button>
+                <button class="pass-button" type="button">Pass</button>
+                <button class="details-button" type="button" aria-label="View details for Making a new place feel like home">View details</button>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="feed-empty" id="feed-empty" hidden>
+          <p id="feed-empty-message">You've seen all the requests for now 💗</p>
+          <button class="button button-secondary" id="restore-requests" type="button">See requests again</button>
+          <a class="button button-secondary" id="manage-matches" href="#my-activity" hidden>Review potential matches</a>
+        </div>
+      </section>
+
+      <dialog class="detail-dialog" id="request-detail" aria-labelledby="detail-title">
+        <div class="detail-panel">
+          <button class="detail-back" id="detail-back" type="button"><span aria-hidden="true">←</span> Back to requests</button>
+          <p class="detail-label">Community request</p>
+          <h2 id="detail-title"></h2>
+          <p class="detail-description" id="detail-description"></p>
+          <span class="detail-category" id="detail-category"></span>
+          <div class="detail-amount">
+            <span>Amount needed</span>
+            <strong id="detail-amount"></strong>
+          </div>
+          <p class="detail-status" id="detail-status" role="status"></p>
+          <div class="fictional-profile">
+            <div class="profile-avatar" id="profile-initials" aria-hidden="true"></div>
+            <div>
+              <p class="profile-name" id="profile-name"></p>
+              <p class="profile-note" id="profile-note"></p>
+            </div>
+          </div>
+          <p class="detail-demo-note">This profile and request are fictional examples for the Pink demo.</p>
+          <div class="detail-actions">
+            <button class="button button-primary" id="detail-offer" type="button">Offer Help <span class="button-arrow" aria-hidden="true">→</span></button>
+            <button class="button button-secondary" id="detail-withdraw" type="button" hidden>Withdraw offer</button>
+            <button class="button button-secondary" id="detail-close" type="button">Back to requests</button>
+          </div>
+          <div class="withdraw-confirm" id="withdraw-confirm" hidden>
+            <p><strong>Withdraw this offer?</strong> The potential match will be removed. No financial assistance has been confirmed or transferred.</p>
+            <div class="withdraw-confirm-actions">
+              <button id="cancel-withdraw" type="button">Keep offer</button>
+              <button class="confirm-withdraw" id="confirm-withdraw" type="button">Yes, withdraw offer</button>
+            </div>
+          </div>
+        </div>
+      </dialog>
+
+      <section class="activity-section" id="my-activity" aria-labelledby="activity-title">
+        <div class="activity-heading">
+          <p class="eyebrow">Your Pink journey</p>
+          <h2 id="activity-title">My Activity</h2>
+          <p>Select an activity item to revisit its request. When browser storage is available, only sample request IDs and statuses are saved here; your form entries are never saved.</p>
+          <a class="button button-secondary activity-browse" href="#request-feed">Browse requests <span class="button-arrow" aria-hidden="true">↑</span></a>
+        </div>
+        <div class="activity-columns">
+          <section class="activity-group" aria-labelledby="offered-title">
+            <div class="activity-group-heading">
+              <h3 id="offered-title">Potential matches</h3>
+              <span class="activity-count" id="offered-count" aria-live="polite">0</span>
+            </div>
+            <div class="activity-list" id="offered-list"></div>
+            <div class="activity-empty" id="offered-empty">No potential matches yet. Try <strong>Offer Help</strong> on a sample request.</div>
+          </section>
+          <section class="activity-group" aria-labelledby="passed-title">
+            <div class="activity-group-heading">
+              <h3 id="passed-title">Requests I passed on</h3>
+              <span class="activity-count" id="passed-count" aria-live="polite">0</span>
+            </div>
+            <div class="activity-list" id="passed-list"></div>
+            <div class="activity-empty" id="passed-empty">No passed requests yet. Use <strong>Pass</strong> on a sample request to add one here.</div>
+          </section>
+          <section class="activity-group" aria-labelledby="withdrawn-title">
+            <div class="activity-group-heading">
+              <h3 id="withdrawn-title">Withdrawn offers</h3>
+              <span class="activity-count" id="withdrawn-count" aria-live="polite">0</span>
+            </div>
+            <div class="activity-list" id="withdrawn-list"></div>
+            <div class="activity-empty" id="withdrawn-empty">Withdrawn offers will appear here. The requests are available in the feed again.</div>
+          </section>
+        </div>
+      </section>
+
+      <section class="companionship-section" id="companionship" aria-labelledby="companionship-title">
+        <div class="companionship-heading">
+          <div>
+            <p class="eyebrow">A friendly hello, at your pace</p>
+            <h2 id="companionship-title">Online companionship</h2>
+          </div>
+          <p>Explore fictional demo profiles for friendly conversation by text or voice. No real users are present; messages stay in this demo and are not sent to anyone.</p>
+        </div>
+        <div class="companion-grid" id="companion-grid" aria-live="polite"></div>
+      </section>
+
+      <dialog class="detail-dialog companion-detail-dialog" id="companion-detail" aria-labelledby="companion-detail-name">
+        <div class="detail-panel">
+          <button class="detail-back" id="companion-detail-back" type="button"><span aria-hidden="true">←</span> Back to companionship</button>
+          <p class="detail-label">Fictional demo profile</p>
+          <h2 id="companion-detail-name"></h2>
+          <span class="companion-detail-role" id="companion-detail-role"></span>
+          <div class="companion-detail-block">
+            <h3>Introduction</h3>
+            <p id="companion-detail-intro"></p>
+          </div>
+          <div class="companion-detail-block">
+            <h3>Interests</h3>
+            <p id="companion-detail-interests"></p>
+          </div>
+          <div class="companion-detail-block">
+            <h3>Available virtual formats</h3>
+            <p id="companion-detail-formats"></p>
+          </div>
+          <p class="companion-disclaimer">This is a fictional profile preview. Connecting and chatting here are demo-only; no real person is contacted.</p>
+          <div class="companion-detail-actions">
+            <button class="button button-primary" id="companion-connect" type="button">Connect (Demo)</button>
+            <button class="button button-secondary" id="companion-open-chat" type="button" hidden>Open Demo Conversation</button>
+          </div>
+          <p class="companion-connect-status" id="companion-connect-status" role="status" aria-live="polite"></p>
+        </div>
+      </dialog>
+
+      <dialog class="detail-dialog companion-chat-dialog" id="companion-chat" aria-labelledby="companion-chat-title">
+        <div class="detail-panel">
+          <button class="detail-back" id="companion-chat-back" type="button"><span aria-hidden="true">←</span> Back to companionship</button>
+          <p class="detail-label">Fictional demo conversation</p>
+          <h2 id="companion-chat-title"></h2>
+          <p class="companion-chat-note">Messages stay in this page session only. Nothing is sent to a person or server.</p>
+          <div class="companion-chat-messages" id="companion-chat-messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+          <form class="companion-chat-form" id="companion-chat-form">
+            <label for="companion-chat-input">Your message (demo only)</label>
+            <textarea id="companion-chat-input" maxlength="500" placeholder="Write a friendly demo message…" required></textarea>
+            <button class="button button-primary" type="submit">Send</button>
+          </form>
+        </div>
+      </dialog>
+
+      <section class="request-section" id="request-help" aria-labelledby="request-heading">
+        <div class="request-layout">
+          <div class="request-intro">
+            <p class="eyebrow">You don’t have to do it alone</p>
+            <h2 id="request-heading">Ask for the help you need.</h2>
+            <p>Tell your community what’s going on and what would make a difference. Share only what feels comfortable.</p>
+            <div class="privacy-note"><strong>Just a demo for now</strong>When you submit, your request appears on this page for this visit only. It isn’t sent anywhere or saved.</div>
+          </div>
+
+          <div>
+            <form class="request-panel" id="assistance-form">
+              <h3>Write a help request</h3>
+              <div class="field">
+                <label for="request-title">Request title</label>
+                <input id="request-title" name="title" type="text" maxlength="80" placeholder="e.g. Help with this month’s groceries" required>
+              </div>
+              <div class="field">
+                <label for="request-description">What do you need help with?</label>
+                <textarea id="request-description" name="description" maxlength="600" placeholder="Share a little context so people understand how they can help…" required></textarea>
+                <p class="field-hint">Please avoid sharing bank details or other sensitive information.</p>
+              </div>
+              <div class="field">
+                <label for="request-amount">Amount needed</label>
+                <div class="amount-row">
+                  <input id="request-amount" name="amount" type="number" min="0.01" max="1000000" step="0.01" inputmode="decimal" placeholder="0.00" required>
+                  <select id="request-currency" name="currency" aria-label="Currency">
+                    <option value="GBP">GBP (£)</option>
+                    <option value="USD">USD ($)</option>
+                    <option value="EUR">EUR (€)</option>
+                    <option value="CAD">CAD ($)</option>
+                    <option value="AUD">AUD ($)</option>
+                  </select>
+                </div>
+                <p class="field-hint">Choose the currency that fits your request.</p>
+              </div>
+              <div class="form-actions">
+                <button class="button button-primary" type="submit">Submit request <span class="button-arrow" aria-hidden="true">→</span></button>
+                <button class="reset-button" type="reset">Clear form</button>
+              </div>
+              <div class="request-results" id="request-results" aria-live="polite" aria-atomic="true"></div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="help-options" aria-labelledby="options-title">
+        <div class="section-heading">
+          <h2 id="options-title">There’s room for everyone.</h2>
+          <p>Start wherever you are. We’re glad you’re here.</p>
+        </div>
+        <div class="option-grid">
+          <article class="option" id="get-help">
+            <div class="option-icon" aria-hidden="true">🤝</div>
+            <h3>Get the support you need</h3>
+            <p>Reach out, share what would help, and let your community show up for you.</p>
+          </article>
+          <article class="option" id="offer-help">
+            <div class="option-icon" aria-hidden="true">💗</div>
+            <h3>Share what you can</h3>
+            <p>Offer your time, skills, or a little encouragement. Every gesture counts.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>Made with care, for one another <span aria-hidden="true">♥</span></footer>
+  </div>
+  <script>
+    const assistanceForm = document.querySelector("#assistance-form");
+    const requestResults = document.querySelector("#request-results");
+
+    assistanceForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      if (!assistanceForm.reportValidity()) return;
+
+      const formData = new FormData(assistanceForm);
+      const title = formData.get("title").trim();
+      const description = formData.get("description").trim();
+      const amount = Number(formData.get("amount"));
+      const currency = formData.get("currency");
+
+      if (!title || !description || !Number.isFinite(amount) || amount <= 0) return;
+
+      const card = document.createElement("article");
+      card.className = "result-card";
+
+      const topLine = document.createElement("div");
+      topLine.className = "result-topline";
+      const textGroup = document.createElement("div");
+      const label = document.createElement("p");
+      label.className = "result-label";
+      label.textContent = "Request preview";
+      const heading = document.createElement("h4");
+      heading.textContent = title;
+      textGroup.append(label, heading);
+
+      const amountLabel = document.createElement("div");
+      amountLabel.className = "result-amount";
+      amountLabel.textContent = new Intl.NumberFormat(undefined, { style: "currency", currency }).format(amount);
+      topLine.append(textGroup, amountLabel);
+
+      const details = document.createElement("p");
+      details.textContent = description;
+      const status = document.createElement("p");
+      status.className = "result-status";
+      status.textContent = "Shown on this page only. Your request has not been sent or saved.";
+      card.append(topLine, details, status);
+
+      requestResults.replaceChildren(card);
+      card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    assistanceForm.addEventListener("reset", () => {
+      requestResults.replaceChildren();
+    });
+
+    const companionshipProfiles = [
+      {
+        id: "ava-chen", name: "Ava Chen", initials: "AC", role: "Seeking companionship",
+        introduction: "I enjoy gentle conversations about everyday wins, favorite books, and finding little reasons to smile.",
+        interests: ["Fiction", "Gardening", "Cozy cafés"], formats: ["Text chat", "Voice call"]
+      },
+      {
+        id: "leo-morgan", name: "Leo Morgan", initials: "LM", role: "Offering companionship",
+        introduction: "I’m a good listener who likes swapping music recommendations and talking about the week at an easy pace.",
+        interests: ["Music", "Cooking", "Nature walks"], formats: ["Text chat", "Voice call"]
+      },
+      {
+        id: "nina-patel", name: "Nina Patel", initials: "NP", role: "Seeking companionship",
+        introduction: "I’d love a friendly chat about creative projects, films, or whatever made your day a little brighter.",
+        interests: ["Drawing", "Films", "Pets"], formats: ["Text chat"]
+      },
+      {
+        id: "eli-rivera", name: "Eli Rivera", initials: "ER", role: "Offering companionship",
+        introduction: "I enjoy making space for thoughtful conversation, sharing book ideas, and celebrating small steps forward.",
+        interests: ["Books", "Podcasts", "Baking"], formats: ["Text chat", "Voice call"]
+      }
+    ];
+    const companionshipGrid = document.querySelector("#companion-grid");
+    const companionshipProfileById = new Map(companionshipProfiles.map((profile) => [profile.id, profile]));
+    const companionshipDetailDialog = document.querySelector("#companion-detail");
+    const companionshipDetailBack = document.querySelector("#companion-detail-back");
+    const companionshipConnectButton = document.querySelector("#companion-connect");
+    const companionshipOpenChatButton = document.querySelector("#companion-open-chat");
+    const companionshipConnectStatus = document.querySelector("#companion-connect-status");
+    const companionshipChatDialog = document.querySelector("#companion-chat");
+    const companionshipChatBackButton = document.querySelector("#companion-chat-back");
+    const companionshipChatMessages = document.querySelector("#companion-chat-messages");
+    const companionshipChatForm = document.querySelector("#companion-chat-form");
+    const companionshipChatInput = document.querySelector("#companion-chat-input");
+    const connectedCompanions = new Set();
+    const companionshipConversations = new Map();
+    let selectedCompanionProfile = null;
+    let activeCompanionChat = null;
+
+    function appendCompanionMeta(card, label, value) {
+      const line = document.createElement("p");
+      line.className = "companion-meta-line";
+      const heading = document.createElement("strong");
+      heading.textContent = `${label}: `;
+      line.append(heading, document.createTextNode(value));
+      card.append(line);
+    }
+
+    function renderCompanionshipProfiles() {
+      companionshipProfiles.forEach((profile) => {
+        const card = document.createElement("article");
+        card.className = "companion-card";
+
+        const header = document.createElement("div");
+        header.className = "companion-card-header";
+        const avatar = document.createElement("span");
+        avatar.className = "companion-avatar";
+        avatar.setAttribute("aria-hidden", "true");
+        avatar.textContent = profile.initials;
+        const nameGroup = document.createElement("div");
+        const name = document.createElement("h3");
+        name.textContent = profile.name;
+        const role = document.createElement("span");
+        role.className = "companion-role";
+        role.textContent = profile.role;
+        nameGroup.append(name, role);
+        header.append(avatar, nameGroup);
+
+        const fictionalLabel = document.createElement("p");
+        fictionalLabel.className = "companion-demo-label";
+        fictionalLabel.textContent = "Fictional demo profile";
+        const introduction = document.createElement("p");
+        introduction.className = "companion-intro";
+        introduction.textContent = profile.introduction;
+
+        const meta = document.createElement("div");
+        meta.className = "companion-card-meta";
+        const interestLine = document.createElement("p");
+        interestLine.className = "companion-meta-line";
+        const interestLabel = document.createElement("strong");
+        interestLabel.textContent = "Interests: ";
+        interestLine.append(interestLabel, document.createTextNode(profile.interests.join(" · ")));
+        meta.append(interestLine);
+        appendCompanionMeta(meta, "Virtual formats", profile.formats.join(" · "));
+
+        const viewButton = document.createElement("button");
+        viewButton.className = "button button-secondary";
+        viewButton.type = "button";
+        viewButton.dataset.profileId = profile.id;
+        viewButton.textContent = "View Profile";
+        card.append(header, fictionalLabel, introduction, meta, viewButton);
+        companionshipGrid.append(card);
+      });
+    }
+
+    renderCompanionshipProfiles();
+
+    function getCompanionshipConversation(profile) {
+      if (!companionshipConversations.has(profile.id)) {
+        companionshipConversations.set(profile.id, [
+          { sender: `${profile.name} · fictional`, text: `Hi! I’m ${profile.name}. This is a sample conversation for the Pink demo.` },
+          { sender: "You · sample", text: "Hi! Thanks for saying hello. It’s nice to meet you." },
+          { sender: `${profile.name} · fictional`, text: `Me too! I enjoy talking about ${profile.interests[0].toLowerCase()}.` }
+        ]);
+      }
+      return companionshipConversations.get(profile.id);
+    }
+
+    function renderCompanionshipConversation(profile) {
+      const messages = getCompanionshipConversation(profile);
+      companionshipChatMessages.replaceChildren();
+      messages.forEach((message) => {
+        const bubble = document.createElement("div");
+        bubble.className = `companion-chat-message${message.isYou ? " is-you" : ""}`;
+        const sender = document.createElement("span");
+        sender.className = "companion-chat-sender";
+        sender.textContent = message.sender;
+        const text = document.createElement("p");
+        text.textContent = message.text;
+        bubble.append(sender, text);
+        companionshipChatMessages.append(bubble);
+      });
+      companionshipChatMessages.scrollTop = companionshipChatMessages.scrollHeight;
+    }
+
+    function openCompanionshipConversation(profile) {
+      if (!connectedCompanions.has(profile.id)) return;
+      activeCompanionChat = profile;
+      document.querySelector("#companion-chat-title").textContent = profile.name;
+      renderCompanionshipConversation(profile);
+      if (companionshipDetailDialog.open) companionshipDetailDialog.close();
+      companionshipChatDialog.showModal();
+    }
+
+    companionshipGrid.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-profile-id]");
+      if (!button) return;
+      const profile = companionshipProfileById.get(button.dataset.profileId);
+      if (!profile) return;
+
+      selectedCompanionProfile = profile;
+      document.querySelector("#companion-detail-name").textContent = profile.name;
+      document.querySelector("#companion-detail-role").textContent = profile.role;
+      document.querySelector("#companion-detail-intro").textContent = profile.introduction;
+      document.querySelector("#companion-detail-interests").textContent = profile.interests.join(" · ");
+      document.querySelector("#companion-detail-formats").textContent = profile.formats.join(" · ");
+      const alreadyConnected = connectedCompanions.has(profile.id);
+      companionshipConnectButton.hidden = alreadyConnected;
+      companionshipOpenChatButton.hidden = !alreadyConnected;
+      companionshipConnectStatus.textContent = alreadyConnected
+        ? "Connected in this demo only. No one has been contacted."
+        : "";
+      companionshipDetailDialog.showModal();
+    });
+
+    companionshipConnectButton.addEventListener("click", () => {
+      if (!selectedCompanionProfile) return;
+      connectedCompanions.add(selectedCompanionProfile.id);
+      companionshipConnectButton.hidden = true;
+      companionshipOpenChatButton.hidden = false;
+      companionshipConnectStatus.textContent = "Connected in this demo only. No one has been contacted.";
+    });
+
+    companionshipOpenChatButton.addEventListener("click", () => {
+      if (selectedCompanionProfile) openCompanionshipConversation(selectedCompanionProfile);
+    });
+
+    companionshipChatForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const text = companionshipChatInput.value.trim();
+      if (!text || !activeCompanionChat || !connectedCompanions.has(activeCompanionChat.id)) return;
+
+      getCompanionshipConversation(activeCompanionChat).push({
+        sender: "You · this page only",
+        text,
+        isYou: true
+      });
+      renderCompanionshipConversation(activeCompanionChat);
+      companionshipChatForm.reset();
+      companionshipChatInput.focus();
+    });
+
+    companionshipChatBackButton.addEventListener("click", () => {
+      companionshipChatDialog.close();
+      activeCompanionChat = null;
+      window.location.hash = "#companionship";
+    });
+
+    companionshipDetailBack.addEventListener("click", () => {
+      companionshipDetailDialog.close();
+      window.location.hash = "#companionship";
+    });
+
+    const requestFeed = document.querySelector("#request-feed");
+    const feedStatus = document.querySelector("#feed-status");
+    const feedCounter = document.querySelector("#feed-counter");
+    const feedEmpty = document.querySelector("#feed-empty");
+    const feedEmptyMessage = document.querySelector("#feed-empty-message");
+    const restoreRequestsButton = document.querySelector("#restore-requests");
+    const manageMatchesLink = document.querySelector("#manage-matches");
+    const originalSampleCards = Array.from(requestFeed.children, (card) => card.cloneNode(true));
+    const myActivity = document.querySelector("#my-activity");
+    const offeredList = document.querySelector("#offered-list");
+    const passedList = document.querySelector("#passed-list");
+    const withdrawnList = document.querySelector("#withdrawn-list");
+    const offeredCount = document.querySelector("#offered-count");
+    const passedCount = document.querySelector("#passed-count");
+    const withdrawnCount = document.querySelector("#withdrawn-count");
+    const offeredEmpty = document.querySelector("#offered-empty");
+    const passedEmpty = document.querySelector("#passed-empty");
+    const withdrawnEmpty = document.querySelector("#withdrawn-empty");
+    const activityStorageKey = "pinkDemoActivity";
+    const sampleRequestsById = new Map(originalSampleCards.map((card) => {
+      const request = requestFromCard(card);
+      return [request.id, request];
+    }));
+    const detailDialog = document.querySelector("#request-detail");
+    const detailBackButton = document.querySelector("#detail-back");
+    const detailCloseButton = document.querySelector("#detail-close");
+    const detailOfferButton = document.querySelector("#detail-offer");
+    const detailWithdrawButton = document.querySelector("#detail-withdraw");
+    const withdrawConfirmation = document.querySelector("#withdraw-confirm");
+    const cancelWithdrawButton = document.querySelector("#cancel-withdraw");
+    const confirmWithdrawButton = document.querySelector("#confirm-withdraw");
+    const detailStatus = document.querySelector("#detail-status");
+    const swipeThreshold = 92;
+    let activeGesture = null;
+    let selectedRequestCard = null;
+    let selectedRequestData = null;
+    let detailTrigger = null;
+    let restoreDetailFocus = true;
+
+    function requestFromCard(card) {
+      return {
+        id: card.dataset.requestId,
+        title: card.dataset.title,
+        description: card.dataset.description,
+        category: card.dataset.category,
+        amount: Number(card.dataset.amount),
+        currency: card.dataset.currency,
+        requester: card.dataset.requester,
+        profile: card.dataset.profile,
+        initials: card.dataset.initials
+      };
+    }
+
+    function loadActivity() {
+      try {
+        const saved = JSON.parse(window.localStorage.getItem(activityStorageKey) || "[]");
+        if (!Array.isArray(saved)) return [];
+
+        const uniqueEntries = new Map();
+        saved.forEach((entry) => {
+          if (!entry || !sampleRequestsById.has(entry.id) || !["offered", "passed", "withdrawn"].includes(entry.action)) return;
+          uniqueEntries.set(entry.id, {
+            id: entry.id,
+            action: entry.action,
+            updatedAt: Number.isFinite(Number(entry.updatedAt)) ? Number(entry.updatedAt) : 0
+          });
+        });
+        return [...uniqueEntries.values()].sort((first, second) => second.updatedAt - first.updatedAt);
+      } catch (_) {
+        return [];
+      }
+    }
+
+    let activityEntries = loadActivity();
+
+    function saveActivity() {
+      try {
+        window.localStorage.setItem(activityStorageKey, JSON.stringify(activityEntries));
+      } catch (_) {
+        // The activity still works for this visit if browser storage is unavailable.
+      }
+    }
+
+    function formatRequestAmount(request) {
+      return new Intl.NumberFormat(undefined, { style: "currency", currency: request.currency }).format(request.amount);
+    }
+
+    function renderActivityList(action, list, count, emptyState) {
+      const entries = activityEntries.filter((entry) => entry.action === action);
+      list.replaceChildren();
+      count.textContent = String(entries.length);
+      emptyState.hidden = entries.length > 0;
+
+      entries.forEach((entry) => {
+        const request = sampleRequestsById.get(entry.id);
+        if (!request) return;
+
+        const item = document.createElement("button");
+        item.className = "activity-item";
+        item.type = "button";
+        item.dataset.activityId = request.id;
+        const accessibleStatuses = {
+          offered: "potential match, demo only",
+          passed: "passed on this request",
+          withdrawn: "offer withdrawn"
+        };
+        item.setAttribute("aria-label", `View ${request.title}, ${formatRequestAmount(request)}, ${accessibleStatuses[entry.action]}`);
+
+        const copy = document.createElement("span");
+        copy.className = "activity-item-copy";
+        const title = document.createElement("span");
+        title.className = "activity-item-title";
+        title.textContent = request.title;
+        const status = document.createElement("span");
+        status.className = "activity-item-status";
+        const activityStatus = {
+          offered: "Potential match · demo only; no funds confirmed",
+          passed: "Passed on this request",
+          withdrawn: "Offer withdrawn · no funds transferred"
+        };
+        status.textContent = activityStatus[entry.action];
+        copy.append(title, status);
+
+        const amount = document.createElement("span");
+        amount.className = "activity-item-amount";
+        amount.textContent = formatRequestAmount(request);
+        item.append(copy, amount);
+        list.append(item);
+      });
+    }
+
+    function renderActivity() {
+      renderActivityList("offered", offeredList, offeredCount, offeredEmpty);
+      renderActivityList("passed", passedList, passedCount, passedEmpty);
+      renderActivityList("withdrawn", withdrawnList, withdrawnCount, withdrawnEmpty);
+    }
+
+    function recordActivity(request, action) {
+      activityEntries = activityEntries.filter((entry) => entry.id !== request.id);
+      activityEntries.unshift({ id: request.id, action, updatedAt: Date.now() });
+      saveActivity();
+      renderActivity();
+      updateFeedCardStatuses();
+      updateFeedState();
+    }
+
+    function getRequestStatus(requestId) {
+      return activityEntries.find((entry) => entry.id === requestId)?.action || "available";
+    }
+
+    function updateFeedCardStatuses() {
+      requestFeed.querySelectorAll(".sample-card").forEach((card) => {
+        const status = getRequestStatus(card.dataset.requestId);
+        const badge = card.querySelector(".sample-badge");
+        const offerButton = card.querySelector(".offer-button");
+        const passButton = card.querySelector(".pass-button");
+
+        badge.classList.toggle("is-potential", status === "offered");
+        badge.classList.toggle("is-passed", status === "passed");
+        badge.classList.toggle("is-withdrawn", status === "withdrawn");
+        badge.textContent = {
+          available: "Sample request",
+          offered: "Potential match · demo",
+          passed: "Passed · demo",
+          withdrawn: "Offer withdrawn"
+        }[status];
+        card.dataset.activityAction = status;
+        offerButton.disabled = status === "offered";
+        offerButton.textContent = status === "offered" ? "Interest recorded" : "Offer Help";
+        passButton.disabled = status === "offered";
+        passButton.title = status === "offered" ? "Withdraw this offer from the request details" : "Pass on this request";
+      });
+    }
+
+    function syncFeedToActivity() {
+      requestFeed.querySelectorAll(".sample-card").forEach((card) => {
+        if (getRequestStatus(card.dataset.requestId) === "offered") card.remove();
+      });
+      updateFeedCardStatuses();
+      updateFeedState();
+    }
+
+    function updateFeedState() {
+      const remaining = requestFeed.querySelectorAll(".sample-card:not(.is-removing)").length;
+      const allRequestsAreMatches = remaining === 0 && activityEntries.filter((entry) => entry.action === "offered").length === sampleRequestsById.size;
+      feedCounter.textContent = `${remaining} request${remaining === 1 ? "" : "s"} to explore`;
+      feedEmpty.hidden = remaining !== 0;
+      feedEmptyMessage.textContent = allRequestsAreMatches
+        ? "All sample requests are potential matches in this demo 💗"
+        : "You've seen all the requests for now 💗";
+      restoreRequestsButton.hidden = allRequestsAreMatches;
+      manageMatchesLink.hidden = !allRequestsAreMatches;
+    }
+
+    function handleRequestAction(request, action, card = null) {
+      if (card?.classList.contains("is-removing")) return;
+
+      if (getRequestStatus(request.id) === "offered") {
+        feedStatus.textContent = action === "offered"
+          ? `A potential match already exists for “${request.title}”. Open its details to manage the offer.`
+          : `“${request.title}” already has a potential match. Withdraw it from the request details before passing.`;
+        feedStatus.classList.add("is-match");
+        feedStatus.classList.remove("is-pass", "is-withdrawn");
+        return;
+      }
+
+      recordActivity(request, action);
+      if (action === "offered") {
+        feedStatus.textContent = `Potential match created in this demo for “${request.title}”. No financial assistance is confirmed and no money is transferred.`;
+        feedStatus.classList.add("is-match");
+        feedStatus.classList.remove("is-pass", "is-withdrawn");
+      } else {
+        feedStatus.textContent = `Passed on “${request.title}”. Use “See requests again” to restore the samples.`;
+        feedStatus.classList.add("is-pass");
+        feedStatus.classList.remove("is-match", "is-withdrawn");
+      }
+
+      if (!card) return;
+      card.classList.add(action === "offered" ? "exit-right" : "exit-left");
+      card.classList.remove("is-dragging", "swipe-right", "swipe-left");
+      card.classList.add("is-removing");
+      card.style.removeProperty("--swipe-x");
+      card.style.removeProperty("--swipe-rotate");
+      card.style.removeProperty("--swipe-opacity");
+      updateFeedState();
+
+      const removeCard = () => card.remove();
+      card.addEventListener("transitionend", (event) => {
+        if (event.target === card && event.propertyName === "transform") removeCard();
+      }, { once: true });
+      window.setTimeout(removeCard, 360);
+    }
+
+    function withdrawPotentialMatch(request, card = null) {
+      if (getRequestStatus(request.id) !== "offered") return;
+
+      recordActivity(request, "withdrawn");
+      feedStatus.textContent = `Offer withdrawn for “${request.title}”. The request is available again; no money was transferred.`;
+      feedStatus.classList.add("is-withdrawn");
+      feedStatus.classList.remove("is-match", "is-pass");
+
+      let availableCard = card?.isConnected && !card.classList.contains("is-removing") ? card : null;
+      if (!availableCard) {
+        availableCard = Array.from(requestFeed.querySelectorAll(".sample-card:not(.is-removing)"))
+          .find((sample) => sample.dataset.requestId === request.id) || null;
+      }
+      if (!availableCard) {
+        const originalCard = originalSampleCards.find((sample) => sample.dataset.requestId === request.id);
+        if (originalCard) {
+          availableCard = originalCard.cloneNode(true);
+          requestFeed.append(availableCard);
+        }
+      }
+
+      updateFeedCardStatuses();
+      updateFeedState();
+      window.setTimeout(() => availableCard?.querySelector(".details-button")?.focus(), 0);
+    }
+
+    function resetGesture(card) {
+      card.classList.remove("is-dragging", "swipe-right", "swipe-left");
+      card.style.removeProperty("--swipe-x");
+      card.style.removeProperty("--swipe-rotate");
+      card.style.removeProperty("--swipe-opacity");
+      activeGesture = null;
+    }
+
+    function openRequestDetails(request, trigger, card = null) {
+      selectedRequestCard = card;
+      selectedRequestData = request;
+      detailTrigger = trigger;
+      document.querySelector("#detail-title").textContent = request.title;
+      document.querySelector("#detail-description").textContent = request.description;
+      document.querySelector("#detail-category").textContent = request.category;
+      document.querySelector("#detail-amount").textContent = formatRequestAmount(request);
+      document.querySelector("#profile-name").textContent = request.requester;
+      document.querySelector("#profile-note").textContent = request.profile;
+      document.querySelector("#profile-initials").textContent = request.initials;
+      const status = getRequestStatus(request.id);
+      detailStatus.textContent = {
+        available: "Available request · no offer has been made. No financial assistance is confirmed.",
+        offered: "Potential match · demo only. No financial assistance is confirmed and no money has been transferred.",
+        passed: "Passed on · no offer or financial assistance is recorded.",
+        withdrawn: "Offer withdrawn · this request is available again. No money was transferred."
+      }[status];
+      detailStatus.classList.toggle("is-neutral", status !== "offered");
+      detailOfferButton.hidden = status === "offered";
+      detailWithdrawButton.hidden = status !== "offered";
+      withdrawConfirmation.hidden = true;
+      restoreDetailFocus = true;
+      detailDialog.showModal();
+    }
+
+    function closeRequestDetails(shouldRestoreFocus = true) {
+      restoreDetailFocus = shouldRestoreFocus;
+      if (detailDialog.open) detailDialog.close();
+    }
+
+    function returnToRequestFeed() {
+      closeRequestDetails(false);
+      window.location.hash = "#request-feed";
+    }
+
+    detailDialog.addEventListener("close", () => {
+      if (restoreDetailFocus && detailTrigger?.isConnected) detailTrigger.focus();
+      selectedRequestCard = null;
+      selectedRequestData = null;
+      detailTrigger = null;
+      restoreDetailFocus = true;
+    });
+
+    detailBackButton.addEventListener("click", returnToRequestFeed);
+    detailCloseButton.addEventListener("click", returnToRequestFeed);
+    detailOfferButton.addEventListener("click", () => {
+      const request = selectedRequestData;
+      const card = selectedRequestCard;
+      closeRequestDetails(false);
+      if (request) handleRequestAction(request, "offered", card);
+    });
+    detailWithdrawButton.addEventListener("click", () => {
+      withdrawConfirmation.hidden = false;
+      detailWithdrawButton.hidden = true;
+      cancelWithdrawButton.focus();
+    });
+    cancelWithdrawButton.addEventListener("click", () => {
+      withdrawConfirmation.hidden = true;
+      detailWithdrawButton.hidden = false;
+      detailWithdrawButton.focus();
+    });
+    confirmWithdrawButton.addEventListener("click", () => {
+      const request = selectedRequestData;
+      const card = selectedRequestCard;
+      closeRequestDetails(false);
+      if (request) withdrawPotentialMatch(request, card);
+    });
+    detailDialog.addEventListener("click", (event) => {
+      if (event.target === detailDialog) closeRequestDetails();
+    });
+
+    requestFeed.addEventListener("pointerdown", (event) => {
+      if (!event.isPrimary || (event.pointerType === "mouse" && event.button !== 0)) return;
+      if (event.target.closest("button")) return;
+
+      const card = event.target.closest(".sample-card");
+      if (!card || card.classList.contains("is-removing") || getRequestStatus(card.dataset.requestId) === "offered") return;
+
+      activeGesture = {
+        card,
+        pointerId: event.pointerId,
+        startX: event.clientX,
+        startY: event.clientY,
+        deltaX: 0,
+        axis: null
+      };
+      card.classList.add("is-dragging");
+      try { card.setPointerCapture(event.pointerId); } catch (_) { /* The pointer may already be released. */ }
+    });
+
+    requestFeed.addEventListener("pointermove", (event) => {
+      if (!activeGesture || event.pointerId !== activeGesture.pointerId) return;
+
+      const gesture = activeGesture;
+      const deltaX = event.clientX - gesture.startX;
+      const deltaY = event.clientY - gesture.startY;
+      if (!gesture.axis && Math.max(Math.abs(deltaX), Math.abs(deltaY)) > 8) {
+        gesture.axis = Math.abs(deltaX) > Math.abs(deltaY) ? "horizontal" : "vertical";
+        if (gesture.axis === "vertical") {
+          resetGesture(gesture.card);
+          return;
+        }
+      }
+      if (gesture.axis !== "horizontal") return;
+
+      gesture.deltaX = deltaX;
+      const strength = Math.min(1, Math.abs(deltaX) / swipeThreshold);
+      gesture.card.style.setProperty("--swipe-x", `${deltaX}px`);
+      gesture.card.style.setProperty("--swipe-rotate", `${deltaX * 0.035}deg`);
+      gesture.card.style.setProperty("--swipe-opacity", strength.toFixed(2));
+      gesture.card.classList.toggle("swipe-right", deltaX > 0);
+      gesture.card.classList.toggle("swipe-left", deltaX < 0);
+    });
+
+    function finishGesture(event, wasCancelled = false) {
+      if (!activeGesture || event.pointerId !== activeGesture.pointerId) return;
+
+      const gesture = activeGesture;
+      activeGesture = null;
+      if (!wasCancelled && gesture.axis === "horizontal" && Math.abs(gesture.deltaX) >= swipeThreshold) {
+        handleRequestAction(requestFromCard(gesture.card), gesture.deltaX > 0 ? "offered" : "passed", gesture.card);
+      } else {
+        if (!wasCancelled && gesture.axis === "horizontal" && Math.abs(gesture.deltaX) > 8) {
+          gesture.card.dataset.suppressClick = "true";
+          window.setTimeout(() => delete gesture.card.dataset.suppressClick, 0);
+        }
+        resetGesture(gesture.card);
+      }
+    }
+
+    requestFeed.addEventListener("pointerup", (event) => finishGesture(event));
+    requestFeed.addEventListener("pointercancel", (event) => finishGesture(event, true));
+
+    requestFeed.addEventListener("click", (event) => {
+      const button = event.target.closest("button");
+      if (!button) {
+        const card = event.target.closest(".sample-card");
+        if (card && !card.classList.contains("is-removing") && !card.dataset.suppressClick) {
+          openRequestDetails(requestFromCard(card), card.querySelector(".details-button"), card);
+        }
+        return;
+      }
+
+      if (button.classList.contains("offer-button")) {
+        const card = button.closest(".sample-card");
+        handleRequestAction(requestFromCard(card), "offered", card);
+      } else if (button.classList.contains("pass-button")) {
+        const card = button.closest(".sample-card");
+        handleRequestAction(requestFromCard(card), "passed", card);
+      } else if (button.classList.contains("details-button")) {
+        const card = button.closest(".sample-card");
+        openRequestDetails(requestFromCard(card), button, card);
+      }
+    });
+
+    myActivity.addEventListener("click", (event) => {
+      const item = event.target.closest("[data-activity-id]");
+      if (!item) return;
+
+      const request = sampleRequestsById.get(item.dataset.activityId);
+      if (!request) return;
+      const matchingCard = Array.from(requestFeed.querySelectorAll(".sample-card:not(.is-removing)"))
+        .find((card) => card.dataset.requestId === request.id) || null;
+      openRequestDetails(request, item, matchingCard);
+    });
+
+    restoreRequestsButton.addEventListener("click", () => {
+      requestFeed.replaceChildren(...originalSampleCards.map((card) => card.cloneNode(true)));
+      feedStatus.textContent = "Available sample requests are back. Potential matches stay in My Activity.";
+      feedStatus.classList.remove("is-match", "is-pass", "is-withdrawn");
+      syncFeedToActivity();
+    });
+
+    syncFeedToActivity();
+    renderActivity();
+  </script>
+</body>
+</html>
