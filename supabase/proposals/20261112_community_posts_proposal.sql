@@ -1,5 +1,7 @@
 -- PROPOSAL ONLY. The live schema and migration-history workflow have not been verified.
 -- Review for collisions and apply through the project's established migration process only.
+-- SUPERSEDED / DO NOT APPLY alongside the canonical sequence.
+-- Use supabase/proposals/202612030004_community_posts.sql instead.
 
 begin;
 

@@ -1,6 +1,8 @@
 -- MANUAL DEPLOYMENT SCRIPT. Review live schema, migration history and preflight
 -- results before execution. Run this entire file once in a transaction.
 -- Execute as a trusted database deployment role; this script does not alter existing tables.
+-- SUPERSEDED / DO NOT APPLY alongside the canonical sequence.
+-- Use supabase/proposals/202612030004_community_posts.sql instead.
 
 begin;
 

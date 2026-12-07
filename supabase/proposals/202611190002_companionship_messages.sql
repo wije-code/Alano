@@ -1,4 +1,7 @@
 
+-- SUPERSEDED / DO NOT APPLY alongside the canonical sequence.
+-- Use supabase/proposals/202612030005_companionship_messages.sql instead.
+
 begin;
 
 create table public.companionship_messages (

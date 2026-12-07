@@ -2,6 +2,8 @@
 -- in Supabase SQL Editor. Retained here as the reviewed source; this file is
 -- not migration history or proof of the current live schema. Do not execute it
 -- again: its CREATE statements are intentionally not idempotent.
+-- SUPERSEDED / DO NOT APPLY alongside the canonical sequence.
+-- Use supabase/proposals/202612030005_companionship_messages.sql after connections.
 -- The policies below rely on authenticated users being able to SELECT their
 -- own participant rows from public.companionship_connections.
 -- Messages are deleted when their connection is deleted (including an

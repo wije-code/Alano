@@ -9,3 +9,12 @@ dist/
 build/
 coverage/
 *.log
+
+# Local dependencies and machine-specific files
+node_modules/
+supabase.local.js
+supabase/.temp/
+.DS_Store
+coverage/
+dist/
+build/

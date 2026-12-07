@@ -1,4 +1,7 @@
 
+-- SUPERSEDED / DO NOT APPLY alongside the canonical sequence.
+-- Use supabase/proposals/202612030003_companionship_connections.sql instead.
+
 begin;
 
 -- Ensure the listing owner can be referenced by a connection.

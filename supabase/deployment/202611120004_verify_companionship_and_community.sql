@@ -1,5 +1,7 @@
 -- READ-ONLY POST-DEPLOYMENT VERIFICATION QUERIES for companionship and community features.
 -- Run each SELECT in Supabase SQL Editor after deployment. This file performs no writes.
+-- LEGACY VERIFICATION ONLY: use supabase/proposals/202612030002_alano_mvp_postflight.sql
+-- for the consolidated canonical sequence; this file does not verify the later help/safety objects.
 
 -- 1. Confirm target tables and exact named indexes exist; inspect ownership and RLS.
 select

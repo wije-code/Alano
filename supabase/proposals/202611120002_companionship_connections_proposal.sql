@@ -1,5 +1,7 @@
 -- PROPOSAL ONLY. Review the live schema and policies before applying.
 -- This migration is separate from financial-help actions and companionship messages.
+-- SUPERSEDED / DO NOT APPLY alongside the canonical sequence.
+-- Use supabase/proposals/202612030003_companionship_connections.sql instead.
 
 begin;
 

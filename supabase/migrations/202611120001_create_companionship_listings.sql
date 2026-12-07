@@ -18,8 +18,11 @@ as $function$
   from unnest(input_values) as entries(item);
 $function$;
 
-revoke execute on function public.companionship_text_array_has_no_blank_items(text[])
-  from public, anon;
+-- The official local bootstrap installs permissive default ACLs for API roles.
+-- Revoke PUBLIC and each API role explicitly; effective-privilege checks below
+-- also catch inherited grants that a direct REVOKE cannot remove.
+revoke all privileges on function public.companionship_text_array_has_no_blank_items(text[])
+  from public, anon, authenticated, service_role;
 grant execute on function public.companionship_text_array_has_no_blank_items(text[])
   to authenticated;
 
@@ -55,18 +58,78 @@ create index companionship_listings_active_created_idx
 
 alter table public.companionship_listings enable row level security;
 
-revoke all on table public.companionship_listings from anon, public, authenticated;
-revoke insert, update on table public.companionship_listings from anon, public, authenticated;
+revoke all privileges on table public.companionship_listings
+  from public, anon, authenticated, service_role;
+revoke insert, update on table public.companionship_listings
+  from public, anon, authenticated, service_role;
 revoke insert (id, user_id, display_name, role, introduction, interests, virtual_formats, is_active, created_at)
-  on table public.companionship_listings from anon, public, authenticated;
+  on table public.companionship_listings from public, anon, authenticated, service_role;
 revoke update (id, user_id, display_name, role, introduction, interests, virtual_formats, is_active, created_at)
-  on table public.companionship_listings from anon, public, authenticated;
+  on table public.companionship_listings from public, anon, authenticated, service_role;
+revoke references (id, user_id, display_name, role, introduction, interests, virtual_formats, is_active, created_at)
+  on table public.companionship_listings from public, anon, authenticated, service_role;
 
 grant select on table public.companionship_listings to authenticated;
 grant insert (user_id, display_name, role, introduction, interests, virtual_formats, is_active)
   on table public.companionship_listings to authenticated;
 grant update (display_name, role, introduction, interests, virtual_formats, is_active)
   on table public.companionship_listings to authenticated;
+
+-- Fail closed if PUBLIC, an API role, or a role inherited by an API role still
+-- supplies an unintended privilege. has_*_privilege includes effective ACLs.
+do $acl_check$
+begin
+  if has_function_privilege('anon', 'public.companionship_text_array_has_no_blank_items(text[])', 'EXECUTE')
+     or has_function_privilege('service_role', 'public.companionship_text_array_has_no_blank_items(text[])', 'EXECUTE')
+     or not has_function_privilege('authenticated', 'public.companionship_text_array_has_no_blank_items(text[])', 'EXECUTE') then
+    raise exception 'Companionship listing helper has an unexpected effective EXECUTE grant.';
+  end if;
+  if has_table_privilege('anon','public.companionship_listings','SELECT')
+     or has_table_privilege('anon','public.companionship_listings','INSERT')
+     or has_table_privilege('anon','public.companionship_listings','UPDATE')
+     or has_table_privilege('anon','public.companionship_listings','DELETE')
+     or has_table_privilege('service_role','public.companionship_listings','SELECT')
+     or has_table_privilege('service_role','public.companionship_listings','INSERT')
+     or has_table_privilege('service_role','public.companionship_listings','UPDATE')
+     or has_table_privilege('service_role','public.companionship_listings','DELETE')
+     or has_table_privilege('service_role','public.companionship_listings','TRUNCATE')
+     or has_table_privilege('service_role','public.companionship_listings','REFERENCES')
+     or has_table_privilege('service_role','public.companionship_listings','TRIGGER')
+     or exists (
+       select 1 from pg_attribute a
+        where a.attrelid='public.companionship_listings'::regclass
+          and a.attnum>0 and not a.attisdropped
+          and (has_column_privilege('anon','public.companionship_listings',a.attname,'SELECT')
+            or has_column_privilege('anon','public.companionship_listings',a.attname,'INSERT')
+            or has_column_privilege('anon','public.companionship_listings',a.attname,'UPDATE')
+            or has_column_privilege('anon','public.companionship_listings',a.attname,'REFERENCES')
+            or has_column_privilege('service_role','public.companionship_listings',a.attname,'SELECT')
+            or has_column_privilege('service_role','public.companionship_listings',a.attname,'INSERT')
+            or has_column_privilege('service_role','public.companionship_listings',a.attname,'UPDATE')
+            or has_column_privilege('service_role','public.companionship_listings',a.attname,'REFERENCES'))
+     ) then
+    raise exception 'Companionship listings have an unintended effective anon/service_role privilege.';
+  end if;
+  if not has_table_privilege('authenticated','public.companionship_listings','SELECT')
+     or has_table_privilege('authenticated','public.companionship_listings','INSERT')
+     or has_table_privilege('authenticated','public.companionship_listings','UPDATE')
+     or has_table_privilege('authenticated','public.companionship_listings','DELETE')
+     or has_table_privilege('authenticated','public.companionship_listings','TRUNCATE')
+     or has_table_privilege('authenticated','public.companionship_listings','REFERENCES')
+     or has_table_privilege('authenticated','public.companionship_listings','TRIGGER')
+     or exists (
+       select 1 from pg_attribute a
+        where a.attrelid='public.companionship_listings'::regclass
+          and a.attnum>0 and not a.attisdropped
+          and ((has_column_privilege('authenticated','public.companionship_listings',a.attname,'INSERT')
+                and a.attname not in ('user_id','display_name','role','introduction','interests','virtual_formats','is_active'))
+            or (has_column_privilege('authenticated','public.companionship_listings',a.attname,'UPDATE')
+                and a.attname not in ('display_name','role','introduction','interests','virtual_formats','is_active')))
+     ) then
+    raise exception 'Authenticated companionship listing grants exceed the reviewed narrow-column contract.';
+  end if;
+end;
+$acl_check$;
 
 create policy companionship_listings_select_active_or_owner
   on public.companionship_listings

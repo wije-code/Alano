@@ -1,6 +1,8 @@
 -- PROPOSAL ONLY. Do not execute until reviewed and approved for deployment.
 -- The live community_posts schema was reported to have no UPDATE grant or policy.
 -- This grants users permission to update only body; RLS keeps the row owned by auth.uid().
+-- SUPERSEDED: its owner-edit behavior is consolidated into
+-- supabase/proposals/202612030004_community_posts.sql. Do not apply separately.
 
 begin;
 

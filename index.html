@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fff8f7">
-  <meta name="description" content="Pink brings people together to give and receive a little help.">
-  <title>Pink — A little help goes a long way</title>
+  <meta name="description" content="Alano brings people together to give and receive a little help.">
+  <title>Alano — A little help goes a long way</title>
   <style>
     :root {
       color-scheme: light;
@@ -284,6 +284,9 @@
     .community-posts-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
     .community-posts-heading .eyebrow { margin-bottom: 10px; }
     .community-post-status, .community-post-empty { color: var(--muted); }
+    .community-post-pagination { display: grid; justify-items: center; gap: 8px; margin-top: 18px; }
+    .community-post-page-error { margin: 0; color: #9a304c; font-size: .88rem; }
+    .community-post-load-more[hidden] { display: none; }
     .community-post-form { max-width: 760px; margin: 18px 0 22px; display: grid; gap: 10px; }
     .community-post-form label { font-size: .86rem; font-weight: 750; }
     .community-post-form textarea { width: 100%; min-height: 90px; padding: 12px 14px; border: 1px solid #e8d8dd; border-radius: 13px; background: #fff; color: var(--ink); font: inherit; resize: vertical; }
@@ -428,6 +431,14 @@
     .your-request-status { color: var(--muted); }
     .your-request-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
     .your-request-actions .button { min-height: 40px; padding: 8px 13px; font-size: .82rem; }
+    .help-offer-preview { margin-top: 14px; padding: 13px; border: 1px solid #f0e0e4; border-radius: 14px; background: #fff9fa; }
+    .help-offer-preview h4 { margin: 0 0 8px; font-size: .88rem; }
+    .help-offer-row { padding-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; border-top: 1px solid #f0e3e5; }
+    .help-offer-row p { margin: 0 auto 0 0; color: var(--muted); font-size: .82rem; }
+    .help-unreleased { padding: 10px 12px; border: 1px solid #ead9a5; border-radius: 12px; background: #fff9e7; color: #6b5820; font-size: .84rem; }
+    .help-conversation-list { display: grid; gap: 9px; }
+    .help-conversation-row { padding: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 9px; border: 1px solid #f0e3e5; border-radius: 14px; background: #fff; }
+    .help-conversation-row p { flex: 1 1 180px; margin: 0; font-size: .86rem; }
     .demo-feed-heading { margin: 42px 0 18px; padding-top: 30px; border-top: 1px solid #f0e3e5; }
     .demo-feed-heading h3 { margin: 0; font-size: 1.3rem; letter-spacing: -.035em; }
     .demo-feed-heading p { margin: 5px 0 0; color: var(--muted); font-size: .88rem; }
@@ -612,6 +623,9 @@
     }
 
     @media (max-width: 390px) {
+      .topbar { height: auto; min-height: 72px; flex-wrap: wrap; row-gap: 8px; padding-block: 8px; }
+      .top-nav { gap: 8px; }
+      .top-nav-link { padding-inline: 8px; }
       .actions { display: grid; grid-template-columns: 1fr; }
       .button { width: 100%; }
       .top-note { max-width: 125px; text-align: right; }
@@ -645,9 +659,9 @@
 <body>
   <div class="page-shell">
     <header class="topbar">
-      <a class="brand" href="#top" aria-label="Pink home">
+      <a class="brand" href="#top" aria-label="Alano home">
         <span class="brand-mark" aria-hidden="true">p</span>
-        <span>pink</span>
+        <span>Alano</span>
       </a>
       <span class="top-note">Small acts. Stronger community.</span>
       <nav class="top-nav" aria-label="Main navigation">
@@ -659,7 +673,7 @@
     <main id="top">
 
 <section id="auth-section" class="auth-section">
-  <h2>Welcome to Pink</h2>
+  <h2>Welcome to Alano</h2>
   <p id="auth-status">Sign in or create an account to get started.</p>
 
   <form id="signup-form">
@@ -715,6 +729,14 @@
     Sign out
   </button>
 </section>
+      <section id="alano-payment" class="request-panel" aria-labelledby="alano-payment-title">
+        <h2 id="alano-payment-title">Alano service</h2>
+        <p>Purchase the Alano service for £10.00. This payment is for a service provided by Alano and is separate from community help requests.</p>
+        <button class="button button-primary" id="alano-checkout-button" type="button">Continue to secure checkout</button>
+        <p id="alano-payment-status" role="status" aria-live="polite"></p>
+        <div class="payment-history-heading"><h3>Your Alano payments</h3><button class="button button-secondary" id="alano-payment-refresh" type="button">Refresh</button></div>
+        <div id="alano-payment-history" aria-live="polite"></div>
+      </section>
       <section class="profile-section" id="profile-section" aria-labelledby="profile-section-title" hidden>
         <h2 id="profile-section-title">Your profile</h2>
         <p class="profile-section-intro">This profile belongs to your signed-in account.</p>
@@ -742,7 +764,7 @@
         <div class="hero-copy">
           <p class="eyebrow">A community that cares</p>
           <h1 id="hero-title">A little help can go <span>a long way.</span></h1>
-          <p class="intro">Some days we need a hand. Other days, we can lend one. Pink brings people together to make both feel a little easier.</p>
+          <p class="intro">Some days we need a hand. Other days, we can lend one. Alano brings people together to make both feel a little easier.</p>
           <div class="actions">
             <a class="button button-primary" href="#request-help">Get Help <span class="button-arrow" aria-hidden="true">→</span></a>
             <a class="button button-secondary" href="#request-feed">Offer Help <span class="button-arrow" aria-hidden="true">↗</span></a>
@@ -772,6 +794,7 @@
         </div>
         <div class="your-requests-panel" aria-labelledby="your-requests-title">
           <h3 id="your-requests-title">Your requests</h3>
+          <p class="help-unreleased" id="help-workflow-release-note">Requester offers and private help conversations are unreleased and not connected. Keep using the current interest-only flow.</p>
           <p id="your-requests-status" class="your-request-status" role="status" aria-live="polite">Sign in to manage your help requests.</p>
           <p id="your-requests-loading" class="saved-feed-loading" role="status" aria-live="polite" hidden>Loading your requests…</p>
           <div id="your-requests-error" class="feed-empty saved-feed-error" role="alert" hidden>
@@ -780,6 +803,11 @@
           </div>
           <p id="your-requests-empty" class="feed-empty saved-feed-empty" hidden>You haven’t submitted any help requests yet.</p>
           <div id="your-requests-list" class="request-grid" aria-live="polite"></div>
+          <section aria-labelledby="help-conversations-title" style="margin-top:20px">
+            <h3 id="help-conversations-title">Help conversations <span>(unreleased)</span></h3>
+            <p id="help-conversations-status" class="your-request-status" role="status" aria-live="polite">Private conversations are not connected yet.</p>
+            <div id="help-conversation-list" class="help-conversation-list" aria-live="polite"></div>
+          </section>
         </div>
         <p class="feed-counter">Saved community requests</p>
         <p class="saved-feed-loading" id="saved-feed-loading" role="status" aria-live="polite">Loading saved requests…</p>
@@ -860,6 +888,8 @@
           <div class="detail-actions">
             <button class="button button-primary" id="detail-offer" type="button">Offer Help</button>
             <button class="button button-secondary" id="detail-withdraw" type="button" hidden>Withdraw offer</button>
+            <button class="button button-secondary" id="detail-report-request" type="button">Report request</button>
+            <button class="button button-secondary" id="detail-block-requester" type="button">Block requester</button>
             <button class="button button-secondary" id="detail-close" type="button">Back to requests</button>
           </div>
           <div class="withdraw-confirm" id="withdraw-confirm" hidden>
@@ -874,7 +904,7 @@
 
       <section class="activity-section" id="my-activity" aria-labelledby="activity-title">
         <div class="activity-heading">
-          <p class="eyebrow">Your Pink journey</p>
+          <p class="eyebrow">Your Alano journey</p>
           <h2 id="activity-title">My Activity</h2>
           <p>Select an activity item to revisit its request. Your Offer Help and Pass actions are saved to your account. An offer records interest only; no one is contacted and no money is transferred.</p>
           <a class="button button-secondary activity-browse" href="#request-feed">Browse requests <span class="button-arrow" aria-hidden="true">↑</span></a>
@@ -943,7 +973,7 @@
               <label><input type="checkbox" name="virtual_formats" value="voice"> Voice call</label>
             </fieldset>
 
-            <label class="companion-consent"><input id="companion-listing-consent" type="checkbox" required> I choose to publish these details for signed-in Pink members to view.</label>
+            <label class="companion-consent"><input id="companion-listing-consent" type="checkbox" required> I choose to publish these details for signed-in Alano members to view.</label>
             <div class="companion-listing-actions">
               <button class="button button-primary" id="companion-listing-save" type="submit">Publish listing</button>
               <button class="button button-secondary" id="companion-listing-deactivate" type="button" hidden>Deactivate listing</button>
@@ -994,6 +1024,9 @@
           <div class="companion-detail-actions">
             <button class="button button-primary" id="companion-connect" type="button">Request Connection</button>
             <button class="button button-secondary" id="companion-open-chat" type="button" hidden>Open Conversation</button>
+            <button class="button button-secondary" id="companion-report-listing" type="button">Report listing</button>
+            <button class="button button-secondary" id="companion-report-user" type="button">Report member</button>
+            <button class="button button-secondary" id="companion-block-user" type="button">Block member</button>
           </div>
           <p class="companion-connect-status" id="companion-connect-status" role="status" aria-live="polite"></p>
         </div>
@@ -1002,6 +1035,7 @@
       <section class="community-posts-section" id="community" aria-labelledby="community-posts-title">
         <div class="community-posts-heading">
           <div><p class="eyebrow">A little space to share</p><h2 id="community-posts-title">Community board</h2></div>
+          <button class="button button-secondary" id="safety-manage-blocks" type="button">Manage blocked accounts</button>
         </div>
         <p class="community-post-status" id="community-post-status" role="status" aria-live="polite">Sign in to view community posts.</p>
         <div class="companion-listing-error" id="community-post-error" role="alert" hidden>
@@ -1016,6 +1050,10 @@
         </form>
         <p class="community-post-empty" id="community-post-empty" hidden>No community posts yet. You can start the conversation.</p>
         <div class="community-post-list" id="community-post-list" aria-live="polite"></div>
+        <div class="community-post-pagination">
+          <p class="community-post-page-error" id="community-post-page-error" role="alert" hidden></p>
+          <button class="button button-secondary community-post-load-more" id="community-post-load-more" type="button" hidden>Load more posts</button>
+        </div>
       </section>
 
       <dialog class="detail-dialog companion-chat-dialog" id="companion-chat" aria-labelledby="companion-chat-title">
@@ -1040,13 +1078,61 @@
         </div>
       </dialog>
 
+      <dialog class="detail-dialog" id="safety-report-dialog" aria-labelledby="safety-report-title">
+        <div class="detail-panel">
+          <button class="detail-back" id="safety-report-close" type="button">Close</button>
+          <h2 id="safety-report-title">Report a safety concern</h2>
+          <form id="safety-report-form">
+            <label for="safety-report-reason">Reason</label>
+            <select id="safety-report-reason" required>
+              <option value="harassment">Harassment</option><option value="spam">Spam</option>
+              <option value="threats">Threats</option><option value="sexual_content">Sexual content</option>
+              <option value="other">Other</option>
+            </select>
+            <label for="safety-report-details">Details (optional)</label>
+            <textarea id="safety-report-details" maxlength="1000" rows="4"></textarea>
+            <button class="button button-primary" id="safety-report-submit" type="submit">Submit report</button>
+          </form>
+          <p id="safety-report-status" role="status" aria-live="polite"></p>
+        </div>
+      </dialog>
+
+      <dialog class="detail-dialog" id="safety-blocks-dialog" aria-labelledby="safety-blocks-title">
+        <div class="detail-panel">
+          <button class="detail-back" id="safety-blocks-close" type="button">Close</button>
+          <h2 id="safety-blocks-title">Blocked accounts</h2>
+          <p id="safety-blocks-status" role="status" aria-live="polite"></p>
+          <ul id="safety-blocks-list"></ul>
+        </div>
+      </dialog>
+
+      <dialog class="detail-dialog companion-chat-dialog" id="help-request-chat" aria-labelledby="help-request-chat-title">
+        <div class="detail-panel">
+          <button class="detail-back" id="help-request-chat-back" type="button"><span aria-hidden="true">←</span> Back to help requests</button>
+          <p class="detail-label">Unreleased private help conversation</p>
+          <h2 id="help-request-chat-title">Help request conversation</h2>
+          <p class="help-unreleased">This conversation UI is not released or connected until its database migration has been reviewed, deployed, and verified.</p>
+          <p id="help-request-chat-status" role="status" aria-live="polite"></p>
+          <p id="help-request-chat-loading" hidden>Loading messages…</p>
+          <p id="help-request-chat-empty" hidden>No messages yet.</p>
+          <div class="companion-listing-error" id="help-request-chat-error" role="alert" hidden><p id="help-request-chat-error-message">Messages are unavailable.</p></div>
+          <div class="companion-chat-messages" id="help-request-chat-messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+          <button class="button button-secondary" id="help-request-chat-refresh" type="button" disabled>Refresh messages</button>
+          <form class="companion-chat-form" id="help-request-chat-form">
+            <label for="help-request-chat-input">Your message</label>
+            <textarea id="help-request-chat-input" maxlength="500" placeholder="Write a message…" required disabled></textarea>
+            <button class="button button-primary" id="help-request-chat-send" type="submit" disabled>Send</button>
+          </form>
+        </div>
+      </dialog>
+
       <section class="request-section" id="request-help" aria-labelledby="request-heading">
         <div class="request-layout">
           <div class="request-intro">
             <p class="eyebrow">You don’t have to do it alone</p>
             <h2 id="request-heading">Ask for the help you need.</h2>
             <p>Tell your community what’s going on and what would make a difference. Share only what feels comfortable.</p>
-            <div class="privacy-note"><strong>Your request is saved to Pink</strong>Requests are stored in Supabase and may appear in the community feed for signed-in members. Please avoid including bank details or other sensitive information.</div>
+            <div class="privacy-note"><strong>Your request is saved to Alano</strong>Requests are stored in Supabase and may appear in the community feed for signed-in members. Please avoid including bank details or other sensitive information.</div>
           </div>
 
           <div>
@@ -1109,9 +1195,322 @@
   </div>
   <script type="module">
     import { supabase } from "./supabase.js";
+    import { confirmBlockSafetyUser, listBlockedSafetyUsers, submitSafetyReport, unblockSafetyUser } from "./safety-domain.mjs";
+    import { COMMUNITY_POST_PAGE_SIZE, communityPostCursorFilter, createSingleFlightByKey, mergeCommunityPostPages, splitCommunityPostPage, submitValidatedHelpRequest, validateHelpRequestText } from "./ui-domain.mjs";
+const safetyReportDialog = document.querySelector("#safety-report-dialog");
+const safetyReportForm = document.querySelector("#safety-report-form");
+const safetyReportReason = document.querySelector("#safety-report-reason");
+const safetyReportDetails = document.querySelector("#safety-report-details");
+const safetyReportStatus = document.querySelector("#safety-report-status");
+const safetyReportSubmit = document.querySelector("#safety-report-submit");
+const safetyBlocksDialog = document.querySelector("#safety-blocks-dialog");
+const safetyBlocksStatus = document.querySelector("#safety-blocks-status");
+const safetyBlocksList = document.querySelector("#safety-blocks-list");
+let pendingSafetyReport = null;
+
+async function openSafetyReport(targetType, targetId) {
+  if (!SAFETY_REPORTING_RELEASED) {
+    pendingSafetyReport = null;
+    safetyReportForm.reset();
+    safetyReportSubmit.disabled = true;
+    safetyReportStatus.textContent = "Reporting is temporarily unavailable while the private moderation workflow is being verified.";
+    safetyReportDialog.showModal();
+    return;
+  }
+  const reportRequest = { targetType, targetId, expectedUserId: null };
+  pendingSafetyReport = reportRequest;
+  safetyReportForm.reset();
+  safetyReportSubmit.disabled = true;
+  safetyReportStatus.textContent = "Checking your account…";
+  safetyReportDialog.showModal();
+  try {
+    const { data: { user }, error } = await supabase.auth.getUser();
+    if (pendingSafetyReport !== reportRequest) return;
+    if (error) throw error;
+    if (!user) throw new Error("Sign in to submit a report.");
+    reportRequest.expectedUserId = user.id;
+    safetyReportStatus.textContent = "Reports are private. Do not include sensitive information.";
+  } catch (error) {
+    if (pendingSafetyReport === reportRequest) safetyReportStatus.textContent = error.message || "Your account could not be verified.";
+  } finally {
+    if (pendingSafetyReport === reportRequest) safetyReportSubmit.disabled = !SAFETY_REPORTING_RELEASED || !reportRequest.expectedUserId;
+  }
+}
+
+async function confirmAndBlockSafetyUser(userId, label = "this member") {
+  return confirmBlockSafetyUser(supabase, userId, {
+    confirmBlock: () => Boolean(userId) && window.confirm(`Block ${label}? This ends existing conversations where supported.`),
+    onBlocked: (blockedUserId) => window.dispatchEvent(new CustomEvent("alano-blocked", { detail: { blockedUserId } }))
+  });
+}
+
+document.querySelector("#safety-report-close").addEventListener("click", () => safetyReportDialog.close());
+safetyReportForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!SAFETY_REPORTING_RELEASED || !pendingSafetyReport?.expectedUserId || safetyReportSubmit.disabled) return;
+  const reportRequest = pendingSafetyReport;
+  safetyReportSubmit.disabled = true;
+  safetyReportStatus.textContent = "Submitting report…";
+  try {
+    await submitSafetyReport(supabase, { ...reportRequest, reason: safetyReportReason.value, details: safetyReportDetails.value }, { expectedUserId: reportRequest.expectedUserId });
+    safetyReportStatus.textContent = "Report submitted. Thank you for helping keep Alano safe.";
+    pendingSafetyReport = null;
+    safetyReportForm.reset();
+  } catch (error) {
+    safetyReportStatus.textContent = error.message || "The report could not be submitted.";
+  } finally {
+    safetyReportSubmit.disabled = !SAFETY_REPORTING_RELEASED;
+  }
+});
+
+async function renderSafetyBlockList() {
+  safetyBlocksList.replaceChildren();
+  safetyBlocksStatus.textContent = "Loading blocked accounts…";
+  try {
+    const { data: { user }, error: authError } = await supabase.auth.getUser();
+    if (authError) throw authError;
+    if (!user) throw new Error("Sign in to view blocked accounts.");
+    const blocked = await listBlockedSafetyUsers(supabase, { expectedUserId: user.id });
+    if (!safetyBlocksDialog.open) return;
+    safetyBlocksStatus.textContent = blocked.length ? "Only you can view this list." : "You have not blocked any accounts.";
+    blocked.forEach(({ blocked_user_id: userId }) => {
+      const item = document.createElement("li");
+      const label = document.createElement("span");
+      label.textContent = `Account ${userId}`;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = "Unblock";
+      button.addEventListener("click", async () => {
+        button.disabled = true;
+        try {
+          await unblockSafetyUser(supabase, userId, { expectedUserId: user.id });
+          await renderSafetyBlockList();
+          window.dispatchEvent(new CustomEvent("alano-blocked", { detail: { blockedUserId: userId } }));
+        } catch (error) {
+          button.disabled = false;
+          safetyBlocksStatus.textContent = error.message || "The account could not be unblocked.";
+        }
+      });
+      item.append(label, button);
+      safetyBlocksList.append(item);
+    });
+  } catch (error) {
+    if (!safetyBlocksDialog.open) return;
+    safetyBlocksStatus.textContent = error.message || "Blocked accounts could not be loaded.";
+  }
+}
+document.querySelector("#safety-manage-blocks").addEventListener("click", () => {
+  safetyBlocksDialog.showModal();
+  void renderSafetyBlockList();
+});
+document.querySelector("#safety-blocks-close").addEventListener("click", () => safetyBlocksDialog.close());
+
+const alanoCheckoutButton = document.querySelector("#alano-checkout-button");
+const alanoPaymentStatus = document.querySelector("#alano-payment-status");
+const alanoPaymentHistory = document.querySelector("#alano-payment-history");
+const alanoPaymentRefresh = document.querySelector("#alano-payment-refresh");
+let alanoPaymentHistoryUserId = null;
+let alanoPaymentHistoryVersion = 0;
+const invokeCheckoutCancellationOnce = createSingleFlightByKey((orderId) =>
+  supabase.functions.invoke("cancel-checkout-session", { body: { order_id: orderId } })
+);
+
+function clearCheckoutReturnParameters() {
+  const url = new URL(window.location.href);
+  url.searchParams.delete("payment");
+  url.searchParams.delete("order_id");
+  window.history.replaceState(window.history.state, "", `${url.pathname}${url.search}${url.hash}`);
+}
+
+function setCheckoutCancellationStatus(status) {
+  if (status === "pending_verification") {
+    setAlanoPaymentStatus("Checkout completed and is awaiting server-side payment confirmation.");
+  } else if (status === "paid") {
+    setAlanoPaymentStatus("Payment confirmed by Alano’s server.");
+  } else if (status === "expired") {
+    setAlanoPaymentStatus("Checkout cancelled. The order is not marked paid.");
+  } else {
+    setAlanoPaymentStatus("Checkout remains pending. Refresh payment history to check its status.");
+  }
+}
+
+function clearAlanoPaymentHistoryForUser(userId) {
+  const nextUserId = userId || null;
+  if (nextUserId === alanoPaymentHistoryUserId) return;
+  alanoPaymentHistoryUserId = nextUserId;
+  alanoPaymentHistoryVersion += 1;
+  alanoPaymentHistory?.replaceChildren();
+  setAlanoPaymentStatus("");
+}
+
+function setAlanoPaymentStatus(message) {
+  if (alanoPaymentStatus) alanoPaymentStatus.textContent = message;
+}
+
+const stripeZeroDecimalCurrencies = new Set([
+  "BIF", "CLP", "DJF", "GNF", "JPY", "KMF", "KRW", "MGA", "PYG", "RWF",
+  "UGX", "VND", "VUV", "XAF", "XOF", "XPF"
+]);
+
+function formatStripeBalanceAmount(amount, currency) {
+  const code = String(currency || "").toUpperCase();
+  if (!Number.isSafeInteger(amount) || !/^[A-Z]{3}$/.test(code)) return "unavailable";
+  try {
+    // Stripe preserves two-decimal API units for these legacy currencies.
+    const digits = new Set(["ISK", "TWD", "UGX"]).has(code) ? 2
+      : stripeZeroDecimalCurrencies.has(code) ? 0
+        : new Intl.NumberFormat("en-GB", { style: "currency", currency: code }).resolvedOptions().maximumFractionDigits;
+    return new Intl.NumberFormat("en-GB", {
+      style: "currency", currency: code,
+      minimumFractionDigits: digits, maximumFractionDigits: digits
+    }).format(amount / (10 ** digits));
+  } catch (_error) {
+    return `${amount} minor units ${code}`;
+  }
+}
+
+async function loadAlanoPaymentHistory(expectedUserId = null) {
+  if (!alanoPaymentHistory) return;
+  const returnSearch = window.location.search;
+  const { data: { user }, error: authError } = await supabase.auth.getUser();
+  if (authError) throw authError;
+  if (!user) {
+    clearAlanoPaymentHistoryForUser(null);
+    return;
+  }
+  const paymentUserId = expectedUserId || user.id;
+  if (paymentUserId !== user.id) return;
+  clearAlanoPaymentHistoryForUser(paymentUserId);
+  const loadVersion = ++alanoPaymentHistoryVersion;
+  const params = new URLSearchParams(returnSearch);
+  const sessionId = params.get("session_id");
+  const returnOrderId = params.get("order_id");
+  if (params.get("payment") === "cancelled" && /^[0-9a-f-]{36}$/i.test(returnOrderId || "")) {
+    const { data: cancellationResult, error: cancelError } = await invokeCheckoutCancellationOnce(returnOrderId);
+    if (cancelError) throw cancelError;
+    setCheckoutCancellationStatus(cancellationResult.status);
+    clearCheckoutReturnParameters();
+  }
+  const { data, error } = await supabase.functions.invoke("payment-history", {
+    method: "GET",
+    headers: sessionId ? { "x-checkout-session-id": sessionId } : {}
+  });
+  if (error) throw error;
+  const { data: { user: currentUser }, error: currentAuthError } = await supabase.auth.getUser();
+  if (currentAuthError) throw currentAuthError;
+  if (loadVersion !== alanoPaymentHistoryVersion || currentUser?.id !== paymentUserId) return;
+  if (sessionId && data.return_status === "paid") setAlanoPaymentStatus("Payment confirmed by Alano’s server.");
+  else if (params.get("payment") === "success") {
+    setAlanoPaymentStatus("Checkout returned successfully. Payment is awaiting server-side confirmation; refresh shortly.");
+  }
+  alanoPaymentHistory.replaceChildren();
+  for (const order of data.orders ?? []) {
+    const card = document.createElement("article");
+    card.className = "request-panel";
+    const title = document.createElement("p");
+    const pendingRefund = Math.max(0, order.amount - order.refunded_amount - order.refundable_amount);
+    title.textContent = `£${(order.amount / 100).toFixed(2)} · ${order.status} · refunded £${(order.refunded_amount / 100).toFixed(2)} · pending refund £${(pendingRefund / 100).toFixed(2)}`;
+    card.append(title);
+    if (order.status === "paid") {
+      const feeLine = document.createElement("p");
+      feeLine.className = "payment-fee-status";
+      if (order.processing_fee_status === "available") {
+        feeLine.textContent = `Stripe processing fee: ${formatStripeBalanceAmount(order.processing_fee_amount, order.processing_fee_currency)} · net to Alano: ${formatStripeBalanceAmount(order.net_amount, order.net_currency)}`;
+      } else if (order.processing_fee_status === "pending") {
+        feeLine.textContent = "Stripe processing fee: Pending confirmation from Stripe.";
+      } else {
+        feeLine.textContent = "Stripe processing fee: Unavailable for this payment.";
+      }
+      card.append(feeLine);
+    }
+    if (order.status === "pending") {
+      const cancelButton = document.createElement("button");
+      cancelButton.type = "button";
+      cancelButton.className = "button button-secondary";
+      cancelButton.textContent = "Cancel checkout";
+      cancelButton.addEventListener("click", async () => {
+        if (!window.confirm("Cancel this unpaid Checkout? This Checkout Session will no longer be usable.")) return;
+        cancelButton.disabled = true;
+        try {
+          const { data: cancellationResult, error: cancelError } = await invokeCheckoutCancellationOnce(order.id);
+          if (cancelError) throw cancelError;
+          setCheckoutCancellationStatus(cancellationResult.status);
+          await loadAlanoPaymentHistory(paymentUserId);
+        } catch (error) {
+          setAlanoPaymentStatus(error.message || "Checkout could not be cancelled.");
+          cancelButton.disabled = false;
+        }
+      });
+      card.append(cancelButton);
+    }
+    if (order.status === "paid" && order.refundable_amount > 0) {
+      const form = document.createElement("form");
+      let refundRequestId = crypto.randomUUID();
+      const label = document.createElement("label");
+      label.textContent = `Refund amount in GBP (up to £${(order.refundable_amount / 100).toFixed(2)})`;
+      const input = document.createElement("input");
+      input.type = "number"; input.min = "0.01";
+      input.max = (order.refundable_amount / 100).toFixed(2);
+      input.step = "0.01"; input.required = true; input.setAttribute("aria-label", label.textContent);
+      const submit = document.createElement("button");
+      submit.type = "submit"; submit.textContent = "Request refund";
+      form.append(label, input, submit);
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        submit.disabled = true;
+        try {
+          const amountPence = Math.round(Number(input.value) * 100);
+          const { data: refundResult, error: refundError } = await supabase.functions.invoke("request-refund", {
+            body: { order_id: order.id, request_id: refundRequestId, amount_pence: amountPence }
+          });
+          if (refundError) throw refundError;
+          refundRequestId = crypto.randomUUID();
+          setAlanoPaymentStatus(refundResult.refund?.status === "pending_reconciliation"
+            ? "Refund status is being reconciled. Refresh shortly before requesting another refund."
+            : refundResult.refund?.status === "failed" || refundResult.refund?.status === "canceled"
+              ? "The previous refund attempt did not complete. You can submit a new request."
+              : "Refund requested. It remains pending until Stripe’s verified webhook confirms its status.");
+          await loadAlanoPaymentHistory();
+        } catch (error) {
+          setAlanoPaymentStatus(error.message || "Refund request failed.");
+          submit.disabled = false;
+        }
+      });
+      card.append(form);
+    }
+    alanoPaymentHistory.append(card);
+  }
+}
+
+alanoCheckoutButton?.addEventListener("click", async () => {
+  alanoCheckoutButton.disabled = true;
+  setAlanoPaymentStatus("Opening secure Checkout…");
+  try {
+    const { data, error } = await supabase.functions.invoke("create-checkout-session", {
+      body: { request_id: crypto.randomUUID() }
+    });
+    if (error) throw error;
+    const checkoutUrl = new URL(data.url);
+    if (checkoutUrl.protocol !== "https:" || checkoutUrl.hostname !== "checkout.stripe.com") {
+      throw new Error("Checkout returned an unexpected destination.");
+    }
+    window.location.assign(checkoutUrl.href);
+  } catch (error) {
+    setAlanoPaymentStatus(error.message || "Checkout could not be started. Sign in and try again.");
+    alanoCheckoutButton.disabled = false;
+  }
+});
+alanoPaymentRefresh?.addEventListener("click", () => {
+  loadAlanoPaymentHistory().catch((error) => setAlanoPaymentStatus(error.message || "Payment history could not be loaded."));
+});
+
+const HELP_OFFER_WORKFLOW_RELEASED = false;
+const SAFETY_REPORTING_RELEASED = false;
 const authStatus = document.querySelector("#auth-status");
 const signupForm = document.querySelector("#signup-form");
 const signinForm = document.querySelector("#signin-form");
+const signupPasswordInput = signupForm.querySelector('[name="password"]');
+const signinPasswordInput = signinForm.querySelector('[name="password"]');
 const signoutButton = document.querySelector("#signout-button");
 const profileSection = document.querySelector("#profile-section");
 const profileForm = document.querySelector("#profile-form");
@@ -1261,12 +1660,15 @@ async function refreshAuthStatus() {
       signinForm.hidden = true;
       signoutButton.hidden = false;
       void loadProfileForUser(session.user);
+      void loadAlanoPaymentHistory().catch((error) => setAlanoPaymentStatus(error.message || "Payment history could not be loaded."));
     } else {
       authStatus.textContent = "Sign in or create an account to get started.";
       signupForm.hidden = false;
       signinForm.hidden = false;
       signoutButton.hidden = true;
       clearProfileUI();
+      clearAlanoPaymentHistoryForUser(null);
+      setAlanoPaymentStatus("");
     }
   } catch (error) {
     if (refreshVersion !== authRefreshVersion) return;
@@ -1303,7 +1705,15 @@ function clearRequestResultsForAuthUser(userId, releaseSubmit = true) {
 }
 
 supabase.auth.onAuthStateChange((event, session) => {
+  clearAlanoPaymentHistoryForUser(session?.user?.id);
   clearRequestResultsForAuthUser(session?.user?.id);
+  pendingSafetyReport = null;
+  safetyReportSubmit.disabled = !SAFETY_REPORTING_RELEASED;
+  safetyReportForm.reset();
+  safetyReportDialog.close();
+  safetyBlocksDialog.close();
+  safetyBlocksList.replaceChildren();
+  safetyBlocksStatus.textContent = "";
   if (event === "INITIAL_SESSION") return;
   authRefreshVersion += 1;
   const user = session?.user;
@@ -1338,6 +1748,7 @@ supabase.auth.onAuthStateChange((event, session) => {
     void loadCommunityPosts();
     void loadSavedHelpRequests();
     void loadMyHelpRequests();
+    void loadHelpRequestConversations();
   }, 0);
 });
 
@@ -1399,19 +1810,23 @@ signupForm.addEventListener("submit", async (event) => {
   try {
     clearProfileUI();
 
-    const formData = new FormData(signupForm);
-    const email = formData.get("email").trim();
-    const password = formData.get("password");
+    const email = signupForm.querySelector('[name="email"]').value.trim();
 
     authStatus.textContent = "Creating your account...";
 
-    const { data, error } = await supabase.auth.signUp({
-      email,
-      password,
-      options: {
-        emailRedirectTo: window.location.origin
-      }
-    });
+    let signupResult;
+    try {
+      signupResult = await supabase.auth.signUp({
+        email,
+        password: signupPasswordInput.value,
+        options: {
+          emailRedirectTo: window.location.origin
+        }
+      });
+    } finally {
+      signupPasswordInput.value = "";
+    }
+    const { data, error } = signupResult;
 
     if (error) {
       await refreshAuthStatusSafely();
@@ -1439,16 +1854,20 @@ signinForm.addEventListener("submit", async (event) => {
   try {
     clearProfileUI();
 
-    const formData = new FormData(signinForm);
-    const email = formData.get("email").trim();
-    const password = formData.get("password");
+    const email = signinForm.querySelector('[name="email"]').value.trim();
 
     authStatus.textContent = "Signing in...";
 
-    const { data, error } = await supabase.auth.signInWithPassword({
-      email,
-      password
-    });
+    let signinResult;
+    try {
+      signinResult = await supabase.auth.signInWithPassword({
+        email,
+        password: signinPasswordInput.value
+      });
+    } finally {
+      signinPasswordInput.value = "";
+    }
+    const { data, error } = signinResult;
 
     if (error) {
       await refreshAuthStatusSafely();
@@ -1472,7 +1891,14 @@ signoutButton.addEventListener("click", async () => {
     clearProfileUI();
     authStatus.textContent = "Signing out...";
 
-    const { error } = await supabase.auth.signOut();
+    let signoutResult;
+    try {
+      signoutResult = await supabase.auth.signOut();
+    } finally {
+      signupPasswordInput.value = "";
+      signinPasswordInput.value = "";
+    }
+    const { error } = signoutResult;
 
     if (error) {
       await refreshAuthStatusSafely();
@@ -1491,8 +1917,12 @@ signoutButton.addEventListener("click", async () => {
 });
 
 refreshAuthStatusSafely()
-  .then(() => Promise.all([loadSavedHelpRequests(), loadMyHelpRequests()]));
+  .then(() => Promise.all([loadSavedHelpRequests(), loadMyHelpRequests(), loadHelpRequestConversations()]));
     const assistanceForm = document.querySelector("#assistance-form");
+    const requestTitleInput = assistanceForm.querySelector('[name="title"]');
+    const requestDescriptionInput = assistanceForm.querySelector('[name="description"]');
+    requestTitleInput.addEventListener("input", () => requestTitleInput.setCustomValidity(""));
+    requestDescriptionInput.addEventListener("input", () => requestDescriptionInput.setCustomValidity(""));
     const requestResults = document.querySelector("#request-results");
     const savedRequestFeed = document.querySelector("#saved-request-feed");
     const savedFeedLoading = document.querySelector("#saved-feed-loading");
@@ -1508,6 +1938,20 @@ refreshAuthStatusSafely()
     const myHelpRequestsRetry = document.querySelector("#your-requests-retry");
     const myHelpRequestsEmpty = document.querySelector("#your-requests-empty");
     const myHelpRequestsList = document.querySelector("#your-requests-list");
+    const helpConversationStatus = document.querySelector("#help-conversations-status");
+    const helpConversationList = document.querySelector("#help-conversation-list");
+    const helpRequestChatDialog = document.querySelector("#help-request-chat");
+    const helpRequestChatBack = document.querySelector("#help-request-chat-back");
+    const helpRequestChatStatus = document.querySelector("#help-request-chat-status");
+    const helpRequestChatLoading = document.querySelector("#help-request-chat-loading");
+    const helpRequestChatEmpty = document.querySelector("#help-request-chat-empty");
+    const helpRequestChatError = document.querySelector("#help-request-chat-error");
+    const helpRequestChatErrorMessage = document.querySelector("#help-request-chat-error-message");
+    const helpRequestChatMessages = document.querySelector("#help-request-chat-messages");
+    const helpRequestChatRefresh = document.querySelector("#help-request-chat-refresh");
+    const helpRequestChatForm = document.querySelector("#help-request-chat-form");
+    const helpRequestChatInput = document.querySelector("#help-request-chat-input");
+    const helpRequestChatSend = document.querySelector("#help-request-chat-send");
     const helpRequestEditDialog = document.querySelector("#help-request-edit-dialog");
     const helpRequestEditForm = document.querySelector("#help-request-edit-form");
     const helpRequestEditName = document.querySelector("#help-request-edit-name");
@@ -1521,14 +1965,26 @@ refreshAuthStatusSafely()
     let myHelpRequestRows = [];
     let myHelpRequestMutationPending = false;
     let editingHelpRequestId = null;
+    let pendingHelpOffersByRequest = new Map();
+    let helpOfferLoadError = "";
+    let helpConversationRows = [];
+    let helpConversationUserId = null;
+    let helpConversationLoadVersion = 0;
+    let helpConversationMutationPending = false;
+    let activeHelpConversation = null;
+    let helpRequestChatRows = [];
+    let helpRequestChatLoadVersion = 0;
+    let helpRequestChatMutationPending = false;
 
     function clearMyHelpRequestsUI(message) {
       myHelpRequestsLoadVersion += 1;
       myHelpRequestMutationVersion += 1;
       myHelpRequestsUserId = null;
       myHelpRequestRows = [];
+      pendingHelpOffersByRequest = new Map();
       myHelpRequestMutationPending = false;
       editingHelpRequestId = null;
+      clearHelpConversationData(message);
       myHelpRequestsList.replaceChildren();
       myHelpRequestsLoading.hidden = true;
       myHelpRequestsError.hidden = true;
@@ -1633,6 +2089,71 @@ refreshAuthStatusSafely()
 
     savedFeedRetry.addEventListener("click", loadSavedHelpRequests);
 
+    function renderPendingHelpOffers(request) {
+      const panel = document.createElement("section");
+      panel.className = "help-offer-preview";
+      const heading = document.createElement("h4");
+      heading.textContent = "Incoming offers";
+      panel.append(heading);
+
+      if (!HELP_OFFER_WORKFLOW_RELEASED) {
+        const note = document.createElement("p");
+        note.className = "help-unreleased";
+        note.textContent = "Unreleased: incoming offers and responses are not connected.";
+        panel.append(note);
+        return panel;
+      }
+      if (request.status !== "open") return null;
+      if (helpOfferLoadError) {
+        const note = document.createElement("p");
+        note.textContent = "Offers could not be loaded. Refresh your requests to try again.";
+        panel.append(note);
+        return panel;
+      }
+
+      const offers = pendingHelpOffersByRequest.get(request.id) || [];
+      const accepted = helpConversationRows.some((row) => row.request_id === request.id);
+      if (!offers.length) return null;
+      offers.forEach((offer) => {
+        const row = document.createElement("div");
+        row.className = "help-offer-row";
+        const copy = document.createElement("p");
+        copy.textContent = "A community member offered help.";
+        const accept = document.createElement("button");
+        accept.className = "button button-primary";
+        accept.type = "button";
+        accept.dataset.helpOfferResponse = "accepted";
+        accept.dataset.requestId = request.id;
+        accept.dataset.helperId = offer.user_id;
+        accept.textContent = accepted ? "A helper is already accepted" : "Accept";
+        accept.disabled = accepted || helpConversationMutationPending;
+        const decline = document.createElement("button");
+        decline.className = "button button-secondary";
+        decline.type = "button";
+        decline.dataset.helpOfferResponse = "declined";
+        decline.dataset.requestId = request.id;
+        decline.dataset.helperId = offer.user_id;
+        decline.textContent = "Decline";
+        decline.disabled = helpConversationMutationPending;
+        const reportHelper = document.createElement("button");
+        reportHelper.type = "button";
+        reportHelper.textContent = "Report member";
+        reportHelper.addEventListener("click", () => openSafetyReport("user", offer.user_id));
+        const blockHelper = document.createElement("button");
+        blockHelper.type = "button";
+        blockHelper.textContent = "Block member";
+        blockHelper.addEventListener("click", async () => {
+          blockHelper.disabled = true;
+          try { await confirmAndBlockSafetyUser(offer.user_id); }
+          catch (error) { helpConversationStatus.textContent = error.message || "This account could not be blocked."; }
+          finally { blockHelper.disabled = false; }
+        });
+        row.append(copy, accept, decline, reportHelper, blockHelper);
+        panel.append(row);
+      });
+      return panel;
+    }
+
     function renderMyHelpRequests() {
       myHelpRequestsList.replaceChildren();
       myHelpRequestRows.forEach((request) => {
@@ -1663,6 +2184,14 @@ refreshAuthStatusSafely()
         editButton.disabled = myHelpRequestMutationPending;
         actions.append(editButton);
         if (request.status === "open") {
+          const fulfilButton = document.createElement("button");
+          fulfilButton.className = "button button-secondary";
+          fulfilButton.type = "button";
+          fulfilButton.dataset.requestId = request.id;
+          fulfilButton.dataset.requestAction = "fulfil";
+          fulfilButton.textContent = "Mark as fulfilled";
+          fulfilButton.disabled = myHelpRequestMutationPending;
+          actions.append(fulfilButton);
           const closeButton = document.createElement("button");
           closeButton.className = "button button-secondary";
           closeButton.type = "button";
@@ -1681,6 +2210,8 @@ refreshAuthStatusSafely()
         deleteButton.disabled = myHelpRequestMutationPending;
         actions.append(deleteButton);
         card.append(label, title, description, status, amount, actions);
+        const offersPanel = renderPendingHelpOffers(request);
+        if (offersPanel) card.append(offersPanel);
         myHelpRequestsList.append(card);
       });
       myHelpRequestsEmpty.hidden = myHelpRequestRows.length > 0 || !myHelpRequestsUserId;
@@ -1712,6 +2243,7 @@ refreshAuthStatusSafely()
         if (loadVersion !== myHelpRequestsLoadVersion || myHelpRequestsUserId !== user.id) return;
         if (error) throw error;
         myHelpRequestRows = (data || []).filter((row) => row.user_id === user.id);
+        await loadPendingHelpOffers(user.id, loadVersion);
         myHelpRequestsLoading.hidden = true;
         myHelpRequestsStatus.textContent = "Your requests are up to date.";
         renderMyHelpRequests();
@@ -1728,6 +2260,344 @@ refreshAuthStatusSafely()
     }
 
     myHelpRequestsRetry.addEventListener("click", () => { void loadMyHelpRequests(); });
+
+    async function loadPendingHelpOffers(userId, loadVersion = myHelpRequestsLoadVersion) {
+      pendingHelpOffersByRequest = new Map();
+      helpOfferLoadError = "";
+      if (!HELP_OFFER_WORKFLOW_RELEASED) {
+        renderMyHelpRequests();
+        return;
+      }
+      const openRequestIds = myHelpRequestRows
+        .filter((request) => request.user_id === userId && request.status === "open")
+        .map((request) => request.id);
+      if (!openRequestIds.length) return;
+      try {
+        const { data, error } = await supabase
+          .from("help_request_actions")
+          .select("user_id, request_id, action, requester_response, created_at")
+          .in("request_id", openRequestIds)
+          .eq("action", "offered")
+          .is("requester_response", null);
+        if (error) throw error;
+        if (loadVersion !== myHelpRequestsLoadVersion || myHelpRequestsUserId !== userId) return;
+        (data || []).forEach((offer) => {
+          if (!openRequestIds.includes(offer.request_id) || offer.action !== "offered" || offer.requester_response) return;
+          const current = pendingHelpOffersByRequest.get(offer.request_id) || [];
+          current.push(offer);
+          pendingHelpOffersByRequest.set(offer.request_id, current);
+        });
+      } catch (error) {
+        if (loadVersion !== myHelpRequestsLoadVersion || myHelpRequestsUserId !== userId) return;
+        helpOfferLoadError = error.message || "Offer access is unavailable.";
+      }
+    }
+
+    function setHelpRequestChatState({ loading = false, empty = false, error = "", status = "" } = {}) {
+      helpRequestChatLoading.hidden = !loading;
+      helpRequestChatEmpty.hidden = !empty;
+      helpRequestChatError.hidden = !error;
+      helpRequestChatErrorMessage.textContent = error;
+      helpRequestChatStatus.textContent = status;
+      const canSend = HELP_OFFER_WORKFLOW_RELEASED
+        && activeHelpConversation?.status === "active"
+        && !helpRequestChatMutationPending;
+      helpRequestChatInput.disabled = !canSend;
+      helpRequestChatSend.disabled = !canSend;
+      helpRequestChatRefresh.disabled = !HELP_OFFER_WORKFLOW_RELEASED;
+    }
+
+    function clearHelpConversationData(message = "Private conversations are not connected yet.") {
+      helpConversationLoadVersion += 1;
+      helpRequestChatLoadVersion += 1;
+      helpConversationUserId = null;
+      helpConversationRows = [];
+      pendingHelpOffersByRequest = new Map();
+      activeHelpConversation = null;
+      helpRequestChatRows = [];
+      helpConversationList.replaceChildren();
+      helpConversationStatus.textContent = message;
+      helpRequestChatMessages.replaceChildren();
+      setHelpRequestChatState({ status: message });
+      if (helpRequestChatDialog.open) helpRequestChatDialog.close();
+    }
+
+    function renderHelpRequestConversations() {
+      helpConversationList.replaceChildren();
+      if (!HELP_OFFER_WORKFLOW_RELEASED) {
+        helpConversationStatus.textContent = "Unreleased: private help conversations are not connected.";
+        return;
+      }
+      helpConversationRows.forEach((conversation) => {
+        const row = document.createElement("div");
+        row.className = "help-conversation-row";
+        const label = document.createElement("p");
+        label.textContent = `Private help conversation · ${conversation.status}`;
+        const open = document.createElement("button");
+        open.className = "button button-secondary";
+        open.type = "button";
+        open.dataset.helpConversationOpen = conversation.id;
+        open.textContent = conversation.status === "active" ? "Open conversation" : "Read history";
+        const close = document.createElement("button");
+        close.className = "button button-secondary";
+        close.type = "button";
+        close.dataset.helpConversationClose = conversation.id;
+        close.textContent = "Close conversation";
+        close.hidden = conversation.status !== "active";
+        close.disabled = helpConversationMutationPending;
+        row.append(label, open, close);
+        helpConversationList.append(row);
+      });
+      helpConversationStatus.textContent = helpConversationRows.length
+        ? "Your private help conversations are listed here."
+        : "No private help conversations yet.";
+    }
+
+    async function loadHelpRequestConversations() {
+      const loadVersion = ++helpConversationLoadVersion;
+      if (!HELP_OFFER_WORKFLOW_RELEASED) {
+        helpConversationRows = [];
+        renderHelpRequestConversations();
+        return false;
+      }
+      helpConversationStatus.textContent = "Loading private help conversations…";
+      try {
+        const { data: { user }, error: authError } = await supabase.auth.getUser();
+        if (authError) throw authError;
+        if (!user) throw new Error("Sign in to view help conversations.");
+        helpConversationUserId = user.id;
+        const [asRequester, asHelper] = await Promise.all([
+          supabase.from("help_request_conversations")
+            .select("id, request_id, requester_id, helper_id, status, created_at")
+            .eq("requester_id", user.id).order("created_at", { ascending: false }),
+          supabase.from("help_request_conversations")
+            .select("id, request_id, requester_id, helper_id, status, created_at")
+            .eq("helper_id", user.id).order("created_at", { ascending: false })
+        ]);
+        if (loadVersion !== helpConversationLoadVersion || helpConversationUserId !== user.id) return false;
+        if (asRequester.error) throw asRequester.error;
+        if (asHelper.error) throw asHelper.error;
+        const byId = new Map([...(asRequester.data || []), ...(asHelper.data || [])]
+          .filter((row) => row.requester_id === user.id || row.helper_id === user.id)
+          .map((row) => [row.id, row]));
+        helpConversationRows = Array.from(byId.values());
+        renderHelpRequestConversations();
+        return true;
+      } catch (error) {
+        if (loadVersion !== helpConversationLoadVersion) return false;
+        helpConversationRows = [];
+        renderHelpRequestConversations();
+        helpConversationStatus.textContent = `Help conversations could not be loaded. ${error.message || "Please try again."}`;
+        return false;
+      }
+    }
+
+    function renderHelpRequestMessages() {
+      helpRequestChatMessages.replaceChildren();
+      helpRequestChatRows.forEach((message) => {
+        const bubble = document.createElement("div");
+        bubble.className = `companion-chat-message${message.sender_id === helpConversationUserId ? " is-you" : ""}`;
+        const sender = document.createElement("span");
+        sender.className = "companion-chat-sender";
+        sender.textContent = message.sender_id === helpConversationUserId ? "You" : "Other participant";
+        const body = document.createElement("p");
+        body.textContent = message.body;
+        bubble.append(sender, body);
+        if (message.sender_id !== helpConversationUserId) {
+          const reportButton = document.createElement("button");
+          reportButton.type = "button";
+          reportButton.textContent = "Report message";
+          reportButton.addEventListener("click", () => openSafetyReport("help_request_message", message.id));
+          const blockButton = document.createElement("button");
+          blockButton.type = "button";
+          blockButton.textContent = "Block member";
+          blockButton.addEventListener("click", async () => {
+            try { await confirmAndBlockSafetyUser(message.sender_id); }
+            catch (error) { helpRequestChatStatus.textContent = error.message || "This account could not be blocked."; }
+          });
+          bubble.append(reportButton, blockButton);
+        }
+        helpRequestChatMessages.append(bubble);
+      });
+      helpRequestChatEmpty.hidden = helpRequestChatRows.length > 0;
+      helpRequestChatMessages.scrollTop = helpRequestChatMessages.scrollHeight;
+    }
+
+    async function loadHelpRequestMessages() {
+      const conversation = activeHelpConversation;
+      if (!HELP_OFFER_WORKFLOW_RELEASED || !conversation || !helpRequestChatDialog.open) return;
+      const loadVersion = ++helpRequestChatLoadVersion;
+      helpRequestChatRows = [];
+      helpRequestChatMessages.replaceChildren();
+      setHelpRequestChatState({ loading: true, status: "Checking participant access and loading messages…" });
+      try {
+        const { data, error } = await supabase.from("help_request_messages")
+          .select("id, conversation_id, sender_id, body, created_at")
+          .eq("conversation_id", conversation.id)
+          .order("created_at", { ascending: true }).order("id", { ascending: true });
+        if (error) throw error;
+        if (loadVersion !== helpRequestChatLoadVersion || activeHelpConversation?.id !== conversation.id) return;
+        helpRequestChatRows = (data || []).filter((message) => message.conversation_id === conversation.id
+          && (message.sender_id === conversation.requester_id || message.sender_id === conversation.helper_id));
+        renderHelpRequestMessages();
+        setHelpRequestChatState({ empty: helpRequestChatRows.length === 0, status: conversation.status === "active"
+          ? "Messages loaded. Refresh to check for replies."
+          : "This conversation is closed. Its message history remains available." });
+      } catch (error) {
+        if (loadVersion !== helpRequestChatLoadVersion || activeHelpConversation?.id !== conversation.id) return;
+        setHelpRequestChatState({ error: `Messages could not be loaded. ${error.message || "Please try again."}` });
+      }
+    }
+
+    function openHelpRequestConversation(conversationId) {
+      if (!HELP_OFFER_WORKFLOW_RELEASED) return;
+      const conversation = helpConversationRows.find((row) => row.id === conversationId);
+      if (!conversation || (conversation.requester_id !== helpConversationUserId
+        && conversation.helper_id !== helpConversationUserId)) return;
+      activeHelpConversation = conversation;
+      helpRequestChatRows = [];
+      helpRequestChatMessages.replaceChildren();
+      setHelpRequestChatState({ loading: true, status: "Opening private help conversation…" });
+      helpRequestChatDialog.showModal();
+      void loadHelpRequestMessages();
+    }
+
+    async function respondToHelpOffer(requestId, helperId, response, button) {
+      if (!HELP_OFFER_WORKFLOW_RELEASED || helpConversationMutationPending) return;
+      const ownerId = myHelpRequestsUserId;
+      const request = myHelpRequestRows.find((row) => row.id === requestId && row.user_id === ownerId);
+      const pending = (pendingHelpOffersByRequest.get(requestId) || []).some((row) => row.user_id === helperId);
+      if (!ownerId || !request || request.status !== "open" || !pending) return;
+      helpConversationMutationPending = true;
+      button.disabled = true;
+      helpConversationStatus.textContent = response === "accepted" ? "Accepting offer…" : "Declining offer…";
+      try {
+        const { data: { user }, error: authError } = await supabase.auth.getUser();
+        if (authError) throw authError;
+        if (!user || user.id !== ownerId || myHelpRequestsUserId !== ownerId) throw new Error("Your account changed. Refresh and try again.");
+        const { data, error } = await supabase.rpc("respond_to_help_offer", {
+          p_request_id: requestId,
+          p_helper_id: helperId,
+          p_response: response
+        });
+        if (error) throw error;
+        const result = Array.isArray(data) ? data[0] : data;
+        pendingHelpOffersByRequest.set(requestId,
+          (pendingHelpOffersByRequest.get(requestId) || []).filter((row) => row.user_id !== helperId));
+        await Promise.all([loadPendingHelpOffers(ownerId), loadHelpRequestConversations()]);
+        renderMyHelpRequests();
+        if (response === "accepted" && result?.conversation_id) {
+          openHelpRequestConversation(result.conversation_id);
+          if (!activeHelpConversation) {
+            const accepted = helpConversationRows.find((row) => row.id === result.conversation_id);
+            if (accepted) openHelpRequestConversation(accepted.id);
+          }
+        }
+        helpConversationStatus.textContent = response === "accepted"
+          ? "Offer accepted. The private conversation is available below."
+          : "Offer declined.";
+      } catch (error) {
+        helpConversationStatus.textContent = `The offer could not be ${response === "accepted" ? "accepted" : "declined"}. ${error.message || "Refresh and try again."}`;
+        await Promise.all([loadPendingHelpOffers(ownerId), loadHelpRequestConversations()]);
+        renderMyHelpRequests();
+      } finally {
+        helpConversationMutationPending = false;
+        renderHelpRequestConversations();
+        renderMyHelpRequests();
+      }
+    }
+
+    myHelpRequestsList.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-help-offer-response]");
+      if (button) void respondToHelpOffer(button.dataset.requestId, button.dataset.helperId,
+        button.dataset.helpOfferResponse, button);
+    });
+
+    helpConversationList.addEventListener("click", async (event) => {
+      const open = event.target.closest("[data-help-conversation-open]");
+      if (open) {
+        openHelpRequestConversation(open.dataset.helpConversationOpen);
+        return;
+      }
+      const close = event.target.closest("[data-help-conversation-close]");
+      if (!close || !HELP_OFFER_WORKFLOW_RELEASED || helpConversationMutationPending) return;
+      helpConversationMutationPending = true;
+      close.disabled = true;
+      try {
+        const { data: { user }, error: authError } = await supabase.auth.getUser();
+        if (authError) throw authError;
+        if (!user || user.id !== helpConversationUserId) throw new Error("Your account changed. Refresh and try again.");
+        const { error } = await supabase.rpc("close_help_request_conversation", {
+          p_conversation_id: close.dataset.helpConversationClose
+        });
+        if (error) throw error;
+        await loadHelpRequestConversations();
+        if (activeHelpConversation?.id === close.dataset.helpConversationClose) {
+          activeHelpConversation = helpConversationRows.find((row) => row.id === close.dataset.helpConversationClose) || activeHelpConversation;
+          activeHelpConversation.status = "closed";
+          setHelpRequestChatState({ status: "Conversation closed. Message history is still available." });
+        }
+      } catch (error) {
+        helpConversationStatus.textContent = `Conversation could not be closed. ${error.message || "Please try again."}`;
+      } finally {
+        helpConversationMutationPending = false;
+        renderHelpRequestConversations();
+      }
+    });
+
+    helpRequestChatRefresh.addEventListener("click", () => { void loadHelpRequestMessages(); });
+    helpRequestChatBack.addEventListener("click", () => helpRequestChatDialog.close());
+    helpRequestChatDialog.addEventListener("close", () => {
+      helpRequestChatLoadVersion += 1;
+      activeHelpConversation = null;
+      helpRequestChatRows = [];
+      helpRequestChatMessages.replaceChildren();
+    });
+    window.addEventListener("alano-blocked", async (event) => {
+      const blockedId = event.detail?.blockedUserId;
+      if (activeHelpConversation && [activeHelpConversation.requester_id, activeHelpConversation.helper_id].includes(blockedId)) {
+        helpRequestChatDialog.close();
+      }
+      if (selectedRequestData?.userId === blockedId) closeRequestDetails(false);
+      await loadHelpRequestConversations();
+      await Promise.all([loadSwipeHelpRequests(), loadSavedHelpRequests(), loadMyHelpRequests()]);
+    });
+    helpRequestChatForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!HELP_OFFER_WORKFLOW_RELEASED || helpRequestChatMutationPending) return;
+      const conversation = activeHelpConversation;
+      const body = helpRequestChatInput.value.trim();
+      if (!conversation || conversation.status !== "active") return;
+      if (!/\S/u.test(body) || Array.from(body).length > 500) {
+        setHelpRequestChatState({ error: "Enter a message of 1 to 500 non-space characters." });
+        return;
+      }
+      helpRequestChatMutationPending = true;
+      setHelpRequestChatState({ status: "Sending message…" });
+      let sendError = "";
+      let sendStatus = "";
+      try {
+        const { data: { user }, error: authError } = await supabase.auth.getUser();
+        if (authError) throw authError;
+        if (!user || user.id !== helpConversationUserId
+          || (user.id !== conversation.requester_id && user.id !== conversation.helper_id)) {
+          throw new Error("This account is not a participant in the conversation.");
+        }
+        const { error } = await supabase.rpc("send_help_request_message", {
+          p_conversation_id: conversation.id,
+          p_body: body
+        });
+        if (error) throw error;
+        helpRequestChatInput.value = "";
+        await loadHelpRequestMessages();
+        sendStatus = "Message sent.";
+      } catch (error) {
+        sendError = `Message could not be sent. ${error.message || "Please try again."}`;
+      } finally {
+        helpRequestChatMutationPending = false;
+        setHelpRequestChatState(sendError ? { error: sendError } : { status: sendStatus });
+      }
+    });
 
     function beginHelpRequestEdit(requestId) {
       if (!myHelpRequestsUserId || myHelpRequestMutationPending) return;
@@ -1826,9 +2696,9 @@ refreshAuthStatusSafely()
       if (button.dataset.requestAction === "delete") {
         const confirmed = window.confirm(`Delete “${request.title}” permanently? The request and its associated help_request_actions history will also be permanently deleted. This cannot be undone.`);
         if (!confirmed) return;
-      } else if (button.dataset.requestAction === "close" && request.status !== "open") {
+      } else if ((button.dataset.requestAction === "close" || button.dataset.requestAction === "fulfil") && request.status !== "open") {
         return;
-      } else if (button.dataset.requestAction !== "close" && button.dataset.requestAction !== "delete") {
+      } else if (button.dataset.requestAction !== "close" && button.dataset.requestAction !== "fulfil" && button.dataset.requestAction !== "delete") {
         return;
       }
 
@@ -1836,16 +2706,18 @@ refreshAuthStatusSafely()
       const mutationVersion = ++myHelpRequestMutationVersion;
       myHelpRequestMutationPending = true;
       renderMyHelpRequests();
-      myHelpRequestsStatus.textContent = button.dataset.requestAction === "close" ? "Closing your request…" : "Deleting your request…";
+      const requestAction = button.dataset.requestAction;
+      const statusVerb = requestAction === "close" ? "closed" : requestAction === "fulfil" ? "marked as fulfilled" : "deleted";
+      myHelpRequestsStatus.textContent = requestAction === "close" ? "Closing your request…" : requestAction === "fulfil" ? "Marking your request as fulfilled…" : "Deleting your request…";
       try {
         const { data: { user }, error: authError } = await supabase.auth.getUser();
         if (authError) throw authError;
         if (!user || user.id !== ownerId || myHelpRequestsUserId !== ownerId) throw new Error("Your account changed. Reload your requests and try again.");
         let result;
-        if (button.dataset.requestAction === "close") {
+        if (requestAction === "close" || requestAction === "fulfil") {
           result = await supabase
             .from("help_requests")
-            .update({ status: "closed" })
+            .update({ status: requestAction === "fulfil" ? "fulfilled" : "closed" })
             .eq("id", request.id)
             .eq("user_id", user.id)
             .eq("status", "open")
@@ -1861,17 +2733,17 @@ refreshAuthStatusSafely()
             .maybeSingle();
         }
         if (result.error) throw result.error;
-        if (!result.data) throw new Error(button.dataset.requestAction === "close"
-          ? "The request was not open or could not be closed under the current policy."
+        if (!result.data) throw new Error(requestAction === "close" || requestAction === "fulfil"
+          ? "The request was not open or could not be updated under the current policy."
           : "The request was not found or could not be deleted under the current policy.");
         const { data: { user: currentUser }, error: currentAuthError } = await supabase.auth.getUser();
         if (currentAuthError) throw currentAuthError;
         if (mutationVersion !== myHelpRequestMutationVersion || !currentUser || currentUser.id !== ownerId || myHelpRequestsUserId !== ownerId) return;
-        myHelpRequestsStatus.textContent = button.dataset.requestAction === "close" ? "Your request was closed." : "Your request and its action history were deleted.";
+        myHelpRequestsStatus.textContent = requestAction === "close" ? "Your request was closed." : requestAction === "fulfil" ? "Your request was marked as fulfilled." : "Your request and its action history were deleted.";
         await refreshHelpRequestSections();
       } catch (error) {
         if (mutationVersion === myHelpRequestMutationVersion && myHelpRequestsUserId === ownerId) {
-          myHelpRequestsStatus.textContent = `Your request could not be ${button.dataset.requestAction === "close" ? "closed" : "deleted"}. ${error.message || "Please try again."}`;
+          myHelpRequestsStatus.textContent = `Your request could not be ${statusVerb}. ${error.message || "Please try again."}`;
         }
       } finally {
         if (mutationVersion === myHelpRequestMutationVersion && myHelpRequestsUserId === ownerId) {
@@ -1885,6 +2757,21 @@ refreshAuthStatusSafely()
       event.preventDefault();
 
       if (assistanceSubmissionPending) return;
+
+      const formData = new FormData(assistanceForm);
+      const textValidation = validateHelpRequestText(formData.get("title"), formData.get("description"));
+      requestTitleInput.setCustomValidity(
+        textValidation.valid || textValidation.field !== "title" ? "" : "Enter a request title."
+      );
+      requestDescriptionInput.setCustomValidity(
+        textValidation.valid || textValidation.field !== "description" ? "" : "Describe the help you need."
+      );
+      if (!textValidation.valid) {
+        const firstInvalidField = textValidation.field === "title" ? requestTitleInput : requestDescriptionInput;
+        firstInvalidField.focus();
+        firstInvalidField.reportValidity();
+        return;
+      }
       if (!assistanceForm.reportValidity()) return;
 
       const submitButton = assistanceForm.querySelector(
@@ -1897,13 +2784,10 @@ refreshAuthStatusSafely()
       let submissionUserId = null;
 
       try {
-        const formData = new FormData(assistanceForm);
-        const title = String(formData.get("title") || "").trim();
-        const description = String(formData.get("description") || "").trim();
+        const { title, description } = textValidation.value;
         const amount = Number(formData.get("amount"));
         const currency = String(formData.get("currency") || "GBP");
-
-        if (!title || !description || !Number.isFinite(amount) || amount <= 0) return;
+        if (!Number.isFinite(amount) || amount <= 0) return;
 
         const { data: { user }, error: authError } = await supabase.auth.getUser();
         if (submissionVersion !== requestSubmissionVersion
@@ -1918,18 +2802,29 @@ refreshAuthStatusSafely()
           submissionAuthVersion = requestResultsAuthVersion;
         }
 
-        const { data, error } = await supabase
-          .from("help_requests")
-          .insert({
-            user_id: user.id,
-            title,
-            description,
-            amount_requested: amount,
-            currency,
-            status: "open"
-          })
-          .select()
-          .single();
+        const insertion = submitValidatedHelpRequest(title, description, (validatedText) =>
+          supabase
+            .from("help_requests")
+            .insert({
+              user_id: user.id,
+              ...validatedText,
+              amount_requested: amount,
+              currency,
+              status: "open"
+            })
+            .select()
+            .single()
+        );
+        if (!insertion.valid) {
+          const invalidField = insertion.field === "title" ? requestTitleInput : requestDescriptionInput;
+          invalidField.setCustomValidity(
+            insertion.field === "title" ? "Enter a request title." : "Describe the help you need."
+          );
+          invalidField.focus();
+          invalidField.reportValidity();
+          return;
+        }
+        const { data, error } = await insertion.result;
 
         if (error) throw error;
 
@@ -1985,6 +2880,8 @@ refreshAuthStatusSafely()
     });
 
     assistanceForm.addEventListener("reset", () => {
+      requestTitleInput.setCustomValidity("");
+      requestDescriptionInput.setCustomValidity("");
       requestResults.replaceChildren();
     });
 
@@ -2025,6 +2922,9 @@ refreshAuthStatusSafely()
     const companionshipDetailBack = document.querySelector("#companion-detail-back");
     const companionshipConnectButton = document.querySelector("#companion-connect");
     const companionshipOpenChatButton = document.querySelector("#companion-open-chat");
+    const companionshipReportListingButton = document.querySelector("#companion-report-listing");
+    const companionshipReportUserButton = document.querySelector("#companion-report-user");
+    const companionshipBlockUserButton = document.querySelector("#companion-block-user");
     const companionshipConnectStatus = document.querySelector("#companion-connect-status");
     const companionshipChatDialog = document.querySelector("#companion-chat");
     const companionshipChatBackButton = document.querySelector("#companion-chat-back");
@@ -2042,6 +2942,8 @@ refreshAuthStatusSafely()
     const communityPostError = document.querySelector("#community-post-error");
     const communityPostErrorMessage = document.querySelector("#community-post-error-message");
     const communityPostRetry = document.querySelector("#community-post-retry");
+    const communityPostLoadMore = document.querySelector("#community-post-load-more");
+    const communityPostPageError = document.querySelector("#community-post-page-error");
     const communityPostForm = document.querySelector("#community-post-form");
     const communityPostBody = document.querySelector("#community-post-body");
     const communityPostSubmit = document.querySelector("#community-post-submit");
@@ -2053,6 +2955,9 @@ refreshAuthStatusSafely()
     let communityPostMutationVersion = 0;
     let communityPostPending = false;
     let communityPostRows = [];
+    let communityPostCursor = null;
+    let communityPostHasMore = false;
+    let communityPostLoadingMore = false;
     let editingCommunityPostId = null;
     let selectedCompanionProfile = null;
     let activeCompanionChat = null;
@@ -2236,12 +3141,28 @@ refreshAuthStatusSafely()
       const profile = companionshipProfileById.get(row.listing_id);
       const copy = document.createElement("p");
       const label = row.status === "accepted"
-        ? `Accepted connection · ${profile?.name || "Pink member"}`
+        ? `Accepted connection · ${profile?.name || "Alano member"}`
         : row.status === "pending"
-          ? `Pending connection · ${profile?.name || (direction === "incoming" ? "your listing" : "Pink member")}`
-          : `${row.status[0].toUpperCase()}${row.status.slice(1)} connection · ${profile?.name || "Pink member"}`;
+          ? `Pending connection · ${profile?.name || (direction === "incoming" ? "your listing" : "Alano member")}`
+          : `${row.status[0].toUpperCase()}${row.status.slice(1)} connection · ${profile?.name || "Alano member"}`;
       copy.textContent = label;
       item.append(copy);
+
+      const otherUserId = row.requester_id === companionshipConnectionUserId ? row.recipient_id : row.requester_id;
+      const reportUserButton = document.createElement("button");
+      reportUserButton.type = "button";
+      reportUserButton.textContent = "Report member";
+      reportUserButton.addEventListener("click", () => openSafetyReport("user", otherUserId));
+      const blockUserButton = document.createElement("button");
+      blockUserButton.type = "button";
+      blockUserButton.textContent = "Block member";
+      blockUserButton.addEventListener("click", async () => {
+        blockUserButton.disabled = true;
+        try { await confirmAndBlockSafetyUser(otherUserId); }
+        catch (error) { companionshipConnectionsStatus.textContent = error.message || "This account could not be blocked."; }
+        finally { blockUserButton.disabled = false; }
+      });
+      item.append(reportUserButton, blockUserButton);
 
       const addAction = (action, text, className = "") => {
         const button = document.createElement("button");
@@ -2376,7 +3297,7 @@ refreshAuthStatusSafely()
         if (error) throw error;
         const connection = Array.isArray(data) ? data[0] : data;
         if (!connection?.id || connection.requester_id !== user.id || connection.recipient_id !== profile.userId || connection.listing_id !== profile.id) {
-          throw new Error("Pink could not confirm the saved connection request. Refresh and check its status.");
+          throw new Error("Alano could not confirm the saved connection request. Refresh and check its status.");
         }
         if (user.id !== companionshipConnectionUserId) return;
         companionshipConnectStatus.textContent = connection.status === "accepted"
@@ -2417,7 +3338,7 @@ refreshAuthStatusSafely()
         if (error) throw error;
         const updated = Array.isArray(data) ? data[0] : data;
         if (!updated?.id || updated.id !== connectionId || updated.status !== nextStatus) {
-          throw new Error("Pink could not confirm the updated connection status. Refresh and check it again.");
+          throw new Error("Alano could not confirm the updated connection status. Refresh and check it again.");
         }
         if (actorId !== companionshipConnectionUserId) return;
         await loadCompanionshipConnections(`Connection request ${nextStatus}.`);
@@ -2644,6 +3565,20 @@ refreshAuthStatusSafely()
         const text = document.createElement("p");
         text.textContent = message.body;
         bubble.append(sender, text);
+        if (message.sender_id !== companionshipChatUserId) {
+          const reportButton = document.createElement("button");
+          reportButton.type = "button";
+          reportButton.textContent = "Report message";
+          reportButton.addEventListener("click", () => openSafetyReport("companionship_message", message.id));
+          const blockButton = document.createElement("button");
+          blockButton.type = "button";
+          blockButton.textContent = "Block member";
+          blockButton.addEventListener("click", async () => {
+            try { await confirmAndBlockSafetyUser(message.sender_id); }
+            catch (error) { companionshipChatStatus.textContent = error.message || "This account could not be blocked."; }
+          });
+          bubble.append(reportButton, blockButton);
+        }
         companionshipChatMessages.append(bubble);
       });
       companionshipChatMessages.scrollTop = companionshipChatMessages.scrollHeight;
@@ -2703,7 +3638,7 @@ refreshAuthStatusSafely()
       }
     }
 
-    function openCompanionshipConversation(connection, listingName = "Pink member") {
+    function openCompanionshipConversation(connection, listingName = "Alano member") {
       if (!connection || connection.status !== "accepted" || !companionshipConnectionsReady) return;
       const currentConnection = companionshipConnectionRows.find((row) => row.id === connection.id);
       if (!currentConnection || currentConnection.status !== "accepted"
@@ -2737,6 +3672,10 @@ refreshAuthStatusSafely()
       const alreadyAccepted = connection?.status === "accepted";
       companionshipConnectButton.hidden = Boolean(connection);
       companionshipConnectButton.disabled = !companionshipConnectionsReady || companionshipConnectionPendingListings.has(profile.id);
+      const ownListing = profile.userId === companionshipConnectionUserId;
+      companionshipReportListingButton.hidden = ownListing;
+      companionshipReportUserButton.hidden = ownListing;
+      companionshipBlockUserButton.hidden = ownListing;
       companionshipOpenChatButton.hidden = !alreadyAccepted;
       companionshipConnectStatus.textContent = connection
         ? ({
@@ -2751,6 +3690,26 @@ refreshAuthStatusSafely()
 
     companionshipConnectButton.addEventListener("click", () => {
       if (selectedCompanionProfile) void requestCompanionshipConnection(selectedCompanionProfile);
+    });
+
+    companionshipReportListingButton.addEventListener("click", () => {
+      if (selectedCompanionProfile) openSafetyReport("companionship_listing", selectedCompanionProfile.id);
+    });
+    companionshipReportUserButton.addEventListener("click", () => {
+      if (selectedCompanionProfile) openSafetyReport("user", selectedCompanionProfile.userId);
+    });
+    companionshipBlockUserButton.addEventListener("click", async () => {
+      const profile = selectedCompanionProfile;
+      if (!profile) return;
+      companionshipBlockUserButton.disabled = true;
+      try {
+        const didBlock = await confirmAndBlockSafetyUser(profile.userId, profile.name);
+        if (didBlock) companionshipDetailDialog.close();
+      } catch (error) {
+        document.querySelector("#companion-connect-status").textContent = error.message || "This account could not be blocked.";
+      } finally {
+        companionshipBlockUserButton.disabled = false;
+      }
     });
 
     companionshipOpenChatButton.addEventListener("click", () => {
@@ -2806,7 +3765,7 @@ refreshAuthStatusSafely()
           || companionshipChatUserId !== user.id
           || companionshipConnectionUserId !== user.id) return;
         if (!data || data.connection_id !== connectionId || data.sender_id !== user.id) {
-          throw new Error("Pink could not confirm the saved message. Refresh the conversation before retrying.");
+          throw new Error("Alano could not confirm the saved message. Refresh the conversation before retrying.");
         }
         companionshipChatForm.reset();
         await loadCompanionshipMessages();
@@ -2855,6 +3814,9 @@ refreshAuthStatusSafely()
       communityPostMutationVersion += 1;
       communityPostUserId = null;
       communityPostRows = [];
+      communityPostCursor = null;
+      communityPostHasMore = false;
+      communityPostLoadingMore = false;
       communityPostPending = false;
       editingCommunityPostId = null;
       communityPostForm.reset();
@@ -2867,6 +3829,10 @@ refreshAuthStatusSafely()
       communityPostList.replaceChildren();
       communityPostEmpty.hidden = true;
       communityPostError.hidden = true;
+      communityPostPageError.hidden = true;
+      communityPostLoadMore.hidden = true;
+      communityPostLoadMore.disabled = false;
+      communityPostLoadMore.textContent = "Load more posts";
       communityPostStatus.textContent = message;
     }
 
@@ -2877,7 +3843,7 @@ refreshAuthStatusSafely()
         article.className = "community-post-item";
         const header = document.createElement("header");
         const author = document.createElement("strong");
-        author.textContent = post.author_id === communityPostUserId ? "You" : "Pink community member";
+        author.textContent = post.author_id === communityPostUserId ? "You" : "Alano community member";
         const date = document.createElement("time");
         const createdAt = Date.parse(post.created_at || "");
         date.textContent = Number.isFinite(createdAt) ? new Date(createdAt).toLocaleString() : "Recently";
@@ -2897,51 +3863,122 @@ refreshAuthStatusSafely()
           removeButton.textContent = "Delete your post";
           removeButton.disabled = communityPostPending;
           article.append(editButton, removeButton);
+        } else {
+          const reportButton = document.createElement("button");
+          reportButton.type = "button";
+          reportButton.textContent = "Report post";
+          reportButton.addEventListener("click", () => openSafetyReport("community_post", post.id));
+          const blockButton = document.createElement("button");
+          blockButton.type = "button";
+          blockButton.textContent = "Block member";
+          blockButton.addEventListener("click", async () => {
+            try { await confirmAndBlockSafetyUser(post.author_id); }
+            catch (error) { communityPostStatus.textContent = error.message || "This account could not be blocked."; }
+          });
+          article.append(reportButton, blockButton);
         }
         communityPostList.append(article);
       });
       communityPostEmpty.hidden = communityPostRows.length > 0;
     }
 
-    async function loadCommunityPosts() {
+    async function loadCommunityPosts({ append = false } = {}) {
+      if (append && (communityPostLoadingMore || !communityPostHasMore || !communityPostUserId)) return;
+      const requestedCursor = append ? communityPostCursor : null;
       const loadVersion = ++communityPostLoadVersion;
-      communityPostRows = [];
-      renderCommunityPosts();
-      communityPostError.hidden = true;
-      communityPostEmpty.hidden = true;
-      communityPostStatus.textContent = "Loading community posts…";
-      communityPostForm.hidden = true;
+      if (append) {
+        communityPostLoadingMore = true;
+        communityPostLoadMore.disabled = true;
+        communityPostLoadMore.textContent = "Loading posts…";
+        communityPostPageError.hidden = true;
+        communityPostStatus.textContent = "Loading older community posts…";
+      } else {
+        communityPostCursor = null;
+        communityPostHasMore = false;
+        communityPostLoadingMore = false;
+        communityPostRows = [];
+        communityPostLoadMore.hidden = true;
+        communityPostLoadMore.disabled = false;
+        communityPostLoadMore.textContent = "Load more posts";
+        communityPostPageError.hidden = true;
+        renderCommunityPosts();
+        communityPostError.hidden = true;
+        communityPostEmpty.hidden = true;
+        communityPostStatus.textContent = "Loading community posts…";
+        communityPostForm.hidden = true;
+      }
       try {
         const { data: { user }, error: authError } = await supabase.auth.getUser();
         if (loadVersion !== communityPostLoadVersion) return;
         if (authError) throw authError;
         if (!user) {
-          communityPostUserId = null;
-          communityPostStatus.textContent = "Sign in to view or publish community posts.";
+          clearCommunityPostsUI("Sign in to view or publish community posts.");
+          return;
+        }
+        if (append && communityPostUserId !== user.id) {
+          clearCommunityPostsUI("Your account changed. Reload the community board.");
           return;
         }
         communityPostUserId = user.id;
-        const { data, error } = await supabase
+        let query = supabase
           .from("community_posts")
-          .select("id, author_id, body, created_at")
+          .select("id, author_id, body, created_at");
+        const cursorFilter = communityPostCursorFilter(requestedCursor);
+        if (cursorFilter) query = query.or(cursorFilter);
+        const { data, error } = await query
           .order("created_at", { ascending: false })
-          .limit(50);
+          .order("id", { ascending: false })
+          .limit(COMMUNITY_POST_PAGE_SIZE + 1);
         if (loadVersion !== communityPostLoadVersion || communityPostUserId !== user.id) return;
         if (error) throw error;
-        communityPostRows = Array.isArray(data) ? data : [];
+        const page = splitCommunityPostPage(data, COMMUNITY_POST_PAGE_SIZE);
+        communityPostRows = append
+          ? mergeCommunityPostPages(communityPostRows, page.rows)
+          : mergeCommunityPostPages([], page.rows);
+        communityPostCursor = page.cursor;
+        communityPostHasMore = page.hasMore;
+        communityPostLoadMore.hidden = !communityPostHasMore;
+        communityPostLoadMore.disabled = false;
+        communityPostLoadMore.textContent = "Load more posts";
+        if (editingCommunityPostId && !communityPostRows.some((post) =>
+          post.id === editingCommunityPostId && post.author_id === user.id
+        )) {
+          editingCommunityPostId = null;
+          communityPostForm.reset();
+          communityPostSubmit.textContent = "Publish post";
+          communityPostCancel.hidden = true;
+          communityPostForm.querySelector("label").textContent = "Write a post for the community";
+        }
         renderCommunityPosts();
         communityPostForm.hidden = false;
-        communityPostStatus.textContent = communityPostRows.length
-          ? "Recent posts from signed-in Pink members."
-          : "The community board is ready for its first post.";
+        communityPostStatus.textContent = append
+          ? (communityPostHasMore ? "More community posts loaded." : "All community posts are loaded.")
+          : communityPostRows.length
+            ? "Community posts from signed-in Alano members, newest first."
+            : "The community board is ready for its first post.";
       } catch (error) {
         if (loadVersion !== communityPostLoadVersion) return;
-        communityPostUserId = null;
-        communityPostRows = [];
-        renderCommunityPosts();
-        communityPostErrorMessage.textContent = `We couldn’t load community posts. The community-posts table may need its reviewed SQL proposal applied in Supabase. ${error.message || "Please try again."}`;
-        communityPostError.hidden = false;
-        communityPostStatus.textContent = "Community posts are unavailable.";
+        if (append) {
+          communityPostPageError.textContent = `Older posts could not be loaded. ${error.message || "Try again."}`;
+          communityPostPageError.hidden = false;
+          communityPostLoadMore.textContent = "Retry loading older posts";
+          communityPostStatus.textContent = "Your loaded posts are still available.";
+        } else {
+          communityPostUserId = null;
+          communityPostRows = [];
+          communityPostCursor = null;
+          communityPostHasMore = false;
+          communityPostLoadMore.hidden = true;
+          renderCommunityPosts();
+          communityPostErrorMessage.textContent = `We couldn’t load community posts. The community-posts table may need its reviewed SQL proposal applied in Supabase. ${error.message || "Please try again."}`;
+          communityPostError.hidden = false;
+          communityPostStatus.textContent = "Community posts are unavailable.";
+        }
+      } finally {
+        if (append && loadVersion === communityPostLoadVersion) {
+          communityPostLoadingMore = false;
+          communityPostLoadMore.disabled = false;
+        }
       }
     }
 
@@ -3008,7 +4045,7 @@ refreshAuthStatusSafely()
           data = result.data;
           if (result.error) throw result.error;
           if (!data) throw new Error("Your post was not found or could not be edited by the current policy.");
-          if (data.id !== postId || data.author_id !== user.id) throw new Error("Pink could not confirm that your post was updated.");
+          if (data.id !== postId || data.author_id !== user.id) throw new Error("Alano could not confirm that your post was updated.");
         } else {
           const result = await supabase
             .from("community_posts")
@@ -3017,7 +4054,7 @@ refreshAuthStatusSafely()
             .single();
           data = result.data;
           if (result.error) throw result.error;
-          if (!data || data.author_id !== user.id) throw new Error("Pink could not confirm your post. Reload the board before trying again.");
+          if (!data || data.author_id !== user.id) throw new Error("Alano could not confirm your post. Reload the board before trying again.");
         }
         if (mutationVersion !== communityPostMutationVersion || communityPostUserId !== authorId) return;
         communityPostForm.reset();
@@ -3078,6 +4115,7 @@ refreshAuthStatusSafely()
     communityPostForm.addEventListener("submit", submitCommunityPost);
     communityPostCancel.addEventListener("click", cancelCommunityPostEdit);
     communityPostRetry.addEventListener("click", () => { void loadCommunityPosts(); });
+    communityPostLoadMore.addEventListener("click", () => { void loadCommunityPosts({ append: true }); });
     communityPostList.addEventListener("click", (event) => {
       const editButton = event.target.closest("[data-post-edit-id]");
       if (editButton) {
@@ -3088,6 +4126,13 @@ refreshAuthStatusSafely()
       if (button) void deleteCommunityPost(button.dataset.postId);
     });
 
+    window.addEventListener("alano-blocked", async (event) => {
+      const blockedId = event.detail?.blockedUserId;
+      if (activeCompanionChat && [activeCompanionChat.requester_id, activeCompanionChat.recipient_id].includes(blockedId)) {
+        companionshipChatDialog.close();
+      }
+      await Promise.all([loadCompanionshipListings(), loadCompanionshipConnections(), loadCommunityPosts()]);
+    });
     void loadCompanionshipListings();
     void loadCompanionshipConnections();
     void loadCommunityPosts();
@@ -3126,6 +4171,8 @@ refreshAuthStatusSafely()
     const detailCloseButton = document.querySelector("#detail-close");
     const detailOfferButton = document.querySelector("#detail-offer");
     const detailWithdrawButton = document.querySelector("#detail-withdraw");
+    const detailReportRequestButton = document.querySelector("#detail-report-request");
+    const detailBlockRequesterButton = document.querySelector("#detail-block-requester");
     const withdrawConfirmation = document.querySelector("#withdraw-confirm");
     const cancelWithdrawButton = document.querySelector("#cancel-withdraw");
     const confirmWithdrawButton = document.querySelector("#confirm-withdraw");
@@ -3309,19 +4356,36 @@ refreshAuthStatusSafely()
       try {
         const { data, error } = await supabase
           .from("help_request_actions")
-          .select("user_id, request_id, action, created_at, updated_at")
+          .select(HELP_OFFER_WORKFLOW_RELEASED
+            ? "user_id, request_id, action, requester_response, created_at, updated_at"
+            : "user_id, request_id, action, created_at, updated_at")
           .eq("user_id", userId)
           .order("updated_at", { ascending: false });
         if (loadVersion !== activityLoadVersion || activityUserId !== userId) return false;
         if (error) throw error;
 
-        activityEntries = (data || [])
-          .filter((row) => row.user_id === userId && requestsById.has(row.request_id)
-            && ["offered", "passed", "withdrawn"].includes(row.action))
-          .map((row) => ({
+        const validRows = (data || []).filter((row) => row.user_id === userId
+          && ["offered", "passed", "withdrawn"].includes(row.action));
+        const missingRequestIds = [...new Set(validRows
+          .filter((row) => !requestsById.has(row.request_id)).map((row) => row.request_id))];
+        let requestDetails = [];
+        if (missingRequestIds.length) {
+          const details = await supabase.from("help_requests")
+            .select("id, title, amount_requested, currency, status")
+            .in("id", missingRequestIds);
+          if (!details.error) requestDetails = details.data || [];
+        }
+        const detailById = new Map(requestDetails.map((request) => [request.id, {
+          ...request,
+          amount: request.amount_requested == null ? null : Number(request.amount_requested)
+        }]));
+        activityEntries = validRows.map((row) => ({
             id: row.request_id,
             action: row.action,
-            updatedAt: Date.parse(row.updated_at || row.created_at || "") || 0
+            requesterResponse: HELP_OFFER_WORKFLOW_RELEASED ? row.requester_response : null,
+            updatedAt: Date.parse(row.updated_at || row.created_at || "") || 0,
+            request: requestsById.get(row.request_id) || detailById.get(row.request_id)
+              || { id: row.request_id, title: "Help request", amount: null, currency: "" }
           }));
         activityReady = true;
         renderActivity();
@@ -3379,19 +4443,22 @@ refreshAuthStatusSafely()
       emptyState.hidden = entries.length > 0 || !activityReady;
 
       entries.forEach((entry) => {
-        const request = requestsById.get(entry.id);
+        const request = requestsById.get(entry.id) || entry.request;
         if (!request) return;
 
         const item = document.createElement("button");
         item.className = "activity-item";
         item.type = "button";
         item.dataset.activityId = request.id;
+        const responseSuffix = entry.requesterResponse === "accepted"
+          ? ", accepted by the requester; private conversation available"
+          : entry.requesterResponse === "declined" ? ", declined by the requester" : "";
         const accessibleStatuses = {
           offered: "interest offered, not a confirmed match",
           passed: "passed on this request",
           withdrawn: "interest withdrawn"
         };
-        item.setAttribute("aria-label", `View ${request.title}, ${formatRequestAmount(request)}, ${accessibleStatuses[entry.action]}`);
+        item.setAttribute("aria-label", `View ${request.title}, ${formatRequestAmount(request)}, ${accessibleStatuses[entry.action]}${responseSuffix}`);
 
         const copy = document.createElement("span");
         copy.className = "activity-item-copy";
@@ -3405,7 +4472,11 @@ refreshAuthStatusSafely()
           passed: "Passed on this request",
           withdrawn: "Interest withdrawn"
         };
-        status.textContent = activityStatus[entry.action];
+        status.textContent = entry.requesterResponse === "accepted"
+          ? "Interest accepted · private conversation available"
+          : entry.requesterResponse === "declined"
+            ? "Requester declined this offer"
+            : activityStatus[entry.action];
         copy.append(title, status);
 
         const amount = document.createElement("span");
@@ -3428,7 +4499,9 @@ refreshAuthStatusSafely()
       activityEntries.unshift({
         id: row.request_id,
         action: row.action,
-        updatedAt: Date.parse(row.updated_at || row.created_at || "") || Date.now()
+        requesterResponse: HELP_OFFER_WORKFLOW_RELEASED ? row.requester_response : null,
+        updatedAt: Date.parse(row.updated_at || row.created_at || "") || Date.now(),
+        request: requestsById.get(row.request_id) || { id: row.request_id, title: "Help request", amount: null, currency: "" }
       });
       activityReady = true;
       renderActivity();
@@ -3506,6 +4579,45 @@ refreshAuthStatusSafely()
       window.setTimeout(removeCard, 360);
     }
 
+    async function updateOwnHelpAction(userId, requestId, action) {
+      const columns = HELP_OFFER_WORKFLOW_RELEASED
+        ? "user_id, request_id, action, requester_response, created_at, updated_at"
+        : "user_id, request_id, action, created_at, updated_at";
+      const readCurrent = async () => {
+        const result = await supabase.from("help_request_actions").select(columns)
+          .eq("user_id", userId).eq("request_id", requestId).maybeSingle();
+        if (result.error) throw result.error;
+        return result.data;
+      };
+      const updateCurrent = async (current) => {
+        if (HELP_OFFER_WORKFLOW_RELEASED && current.requester_response === "accepted") {
+          throw new Error("This offer was accepted. Its action can no longer be changed.");
+        }
+        let update = supabase.from("help_request_actions").update({ action })
+          .eq("user_id", userId).eq("request_id", requestId).eq("action", current.action);
+        if (HELP_OFFER_WORKFLOW_RELEASED) update = update.is("requester_response", null);
+        const result = await update.select(columns).maybeSingle();
+        if (result.error) throw result.error;
+        if (!result.data) throw new Error("The action changed in another session. Refresh and try again.");
+        return result.data;
+      };
+
+      const current = await readCurrent();
+      if (current) return updateCurrent(current);
+
+      const inserted = await supabase.from("help_request_actions")
+        .insert({ user_id: userId, request_id: requestId, action })
+        .select(columns).single();
+      if (!inserted.error) return inserted.data;
+      if (inserted.error.code !== "23505") throw inserted.error;
+
+      // Another tab inserted the composite-key row after our read. Re-read it
+      // through ordinary caller RLS, then update action only. Never use upsert.
+      const winner = await readCurrent();
+      if (!winner) throw inserted.error;
+      return updateCurrent(winner);
+    }
+
     async function handleRequestAction(request, action, card = null) {
       if (!request || !requestsById.has(request.id)) return;
       if (card?.classList.contains("is-removing")) return;
@@ -3546,12 +4658,28 @@ refreshAuthStatusSafely()
           actionFeedVersion = feedLoadVersion;
         }
 
-        const { data: savedAction, error } = await supabase
-          .from("help_request_actions")
-          .upsert({ user_id: user.id, request_id: request.id, action }, { onConflict: "user_id,request_id" })
-          .select("user_id, request_id, action, created_at, updated_at")
-          .single();
-        if (error) throw error;
+        const { data: currentRequest, error: currentRequestError } = await supabase
+          .from("help_requests")
+          .select("id, user_id, status")
+          .eq("id", request.id)
+          .maybeSingle();
+        if (currentRequestError) {
+          throw new Error("The request’s current status could not be verified. Nothing was saved. Please refresh and try again.");
+        }
+        if (actionUserId !== activityUserId || actionFeedVersion !== feedLoadVersion) return;
+        if (!currentRequest || currentRequest.user_id === user.id || String(currentRequest.status || "").toLowerCase() !== "open") {
+          const unavailableMessage = currentRequest
+            ? "This request is no longer open. The request feed and your activity have been refreshed."
+            : "This request is no longer available. The request feed and your activity have been refreshed.";
+          feedStatus.textContent = unavailableMessage;
+          feedStatus.classList.add("is-pass");
+          feedStatus.classList.remove("is-match", "is-withdrawn");
+          await loadSwipeHelpRequests();
+          feedStatus.textContent = unavailableMessage;
+          return;
+        }
+
+        const savedAction = await updateOwnHelpAction(user.id, request.id, action);
         if (actionUserId !== activityUserId || actionFeedVersion !== feedLoadVersion) return;
 
         recordActivityRow(savedAction);
@@ -3581,6 +4709,13 @@ refreshAuthStatusSafely()
 
     async function withdrawPotentialMatch(request, card = null) {
       if (getRequestStatus(request.id) !== "offered") return;
+      const savedOffer = activityEntries.find((entry) => entry.id === request.id);
+      if (HELP_OFFER_WORKFLOW_RELEASED && savedOffer?.requesterResponse === "accepted") {
+        feedStatus.textContent = "This offer was accepted. Its action cannot be withdrawn.";
+        feedStatus.classList.add("is-pass");
+        feedStatus.classList.remove("is-match", "is-withdrawn");
+        return;
+      }
       if (pendingActionIds.has(request.id)) return;
       pendingActionIds.add(request.id);
       feedStatus.textContent = "Withdrawing your saved interest…";
@@ -3595,13 +4730,17 @@ refreshAuthStatusSafely()
         if (user.id !== activityUserId) throw new Error("Your account changed. Reload activity and try again.");
         if (user.id === request.userId) throw new Error("You can’t act on your own request.");
 
-        const { data: updatedAction, error } = await supabase
+        let withdrawUpdate = supabase
           .from("help_request_actions")
           .update({ action: "withdrawn" })
           .eq("user_id", user.id)
           .eq("request_id", request.id)
-          .eq("action", "offered")
-          .select("user_id, request_id, action, created_at, updated_at")
+          .eq("action", "offered");
+        if (HELP_OFFER_WORKFLOW_RELEASED) withdrawUpdate = withdrawUpdate.is("requester_response", null);
+        const { data: updatedAction, error } = await withdrawUpdate
+          .select(HELP_OFFER_WORKFLOW_RELEASED
+            ? "user_id, request_id, action, requester_response, created_at, updated_at"
+            : "user_id, request_id, action, created_at, updated_at")
           .maybeSingle();
         if (error) throw error;
         if (!updatedAction) throw new Error("The saved offer was not found or could not be changed by the current policy.");
@@ -3667,6 +4806,9 @@ refreshAuthStatusSafely()
       detailOfferButton.hidden = status === "offered";
       detailOfferButton.disabled = !activityReady || request.status.toLowerCase() !== "open" || pendingActionIds.has(request.id);
       detailWithdrawButton.hidden = status !== "offered";
+      const ownRequest = request.userId === activityUserId;
+      detailReportRequestButton.hidden = ownRequest;
+      detailBlockRequesterButton.hidden = ownRequest || !request.userId;
       withdrawConfirmation.hidden = true;
       restoreDetailFocus = true;
       detailDialog.showModal();
@@ -3702,6 +4844,22 @@ refreshAuthStatusSafely()
       withdrawConfirmation.hidden = false;
       detailWithdrawButton.hidden = true;
       cancelWithdrawButton.focus();
+    });
+    detailReportRequestButton.addEventListener("click", () => {
+      if (selectedRequestData) openSafetyReport("help_request", selectedRequestData.id);
+    });
+    detailBlockRequesterButton.addEventListener("click", async () => {
+      const request = selectedRequestData;
+      if (!request?.userId) return;
+      detailBlockRequesterButton.disabled = true;
+      try {
+        const didBlock = await confirmAndBlockSafetyUser(request.userId, "this requester");
+        if (didBlock) closeRequestDetails(false);
+      } catch (error) {
+        detailStatus.textContent = error.message || "This account could not be blocked.";
+      } finally {
+        detailBlockRequesterButton.disabled = false;
+      }
     });
     cancelWithdrawButton.addEventListener("click", () => {
       withdrawConfirmation.hidden = true;

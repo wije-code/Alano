@@ -1,0 +1,19 @@
+project_id = "alano-local-supabase-test"
+
+[functions.create-checkout-session]
+verify_jwt = true
+
+[functions.cancel-checkout-session]
+verify_jwt = true
+
+[functions.request-refund]
+verify_jwt = true
+
+[functions.payment-history]
+verify_jwt = true
+
+[functions.reconcile-payment-fee]
+verify_jwt = true
+
+[functions.stripe-webhook]
+verify_jwt = false
