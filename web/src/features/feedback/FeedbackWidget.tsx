@@ -5,7 +5,9 @@ type Phase = "form" | "sending" | "sent";
 
 const MAX_MESSAGE = 1000;
 
-/** The floating "Feedback" button and panel. Saves to public.site_feedback (insert only). */
+/** The floating "Feedback" button and panel. Saves to public.site_feedback (insert only).
+ *  Not mounted yet: add `{route === "home" && <FeedbackWidget />}` after <Footer /> in App.tsx
+ *  once supabase/migrations/202612180001_create_site_feedback.sql is applied. */
 export function FeedbackWidget() {
   const [open, setOpen] = useState(false);
   const [phase, setPhase] = useState<Phase>("form");
