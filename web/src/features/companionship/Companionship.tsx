@@ -725,18 +725,14 @@ export function CompanionshipSection() {
   return (
     <>
       <section className="companionship-section" id="companionship" aria-labelledby="companionship-title">
-        <div className="section-row-heading">
+        <div className="companionship-heading">
           <div>
             <p className="eyebrow">A friendly hello, at your pace</p>
             <h2 id="companionship-title">Online companionship</h2>
           </div>
           <p>Browse community members who chose to publish a companionship listing. Accepted connections can exchange messages; two-account browser testing confirmed sending, replies, and persistence after refresh.</p>
         </div>
-        <div className="companion-layout">
         <section className="companion-owner-panel" aria-labelledby="companion-listing-form-title">
-          <span className="panel-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-          </span>
           <h3 id="companion-listing-form-title">Your companionship listing</h3>
           <p className="companion-form-note">Publishing is optional. Only the details you enter here appear in companionship discovery; your private profile fields are not copied.</p>
           <p className={`companion-listing-status${listingStatus.isError ? " is-error" : ""}`} id="companion-listing-status" role="status" aria-live="polite">{listingStatus.message}</p>
@@ -776,8 +772,17 @@ export function CompanionshipSection() {
             </div>
           </form>
         </section>
+        <p className="companion-listing-state" id="companion-listing-loading" role="status" aria-live="polite" hidden={!listState.loading}>Loading companionship listings…</p>
+        <p className="companion-listing-state" id="companion-listing-empty" hidden={!listState.empty}>{emptyText}</p>
+        <div className="companion-listing-error" id="companion-listing-error" role="alert" hidden={!listState.error}>
+          <p id="companion-listing-error-message">{errorText}</p>
+          <button className="button button-secondary" id="companion-listing-retry" type="button" onClick={() => void loadCompanionshipListings()}>Try again</button>
+        </div>
+        <div className="companion-grid" id="companion-grid" aria-live="polite">
+          {gridProfiles.map((profile) => <CompanionCard key={profile.id} profile={profile} onView={openListingDetail} />)}
+        </div>
         <section className="companion-connections-panel" aria-labelledby="companion-connections-title">
-          <div className="panel-heading">
+          <div className="community-posts-heading">
             <h3 id="companion-connections-title">Connection requests</h3>
             <button className="button button-secondary" id="companion-connections-reload" type="button" onClick={() => void loadCompanionshipConnections()}>Refresh</button>
           </div>
@@ -789,17 +794,6 @@ export function CompanionshipSection() {
             <section><h4>Closed</h4>{connectionList("closed", "companion-connections-closed", "No closed connection requests.")}</section>
           </div>
         </section>
-        </div>
-        <h3 className="companion-browse-heading">Member listings</h3>
-        <p className="companion-listing-state" id="companion-listing-loading" role="status" aria-live="polite" hidden={!listState.loading}>Loading companionship listings…</p>
-        <p className="companion-listing-state" id="companion-listing-empty" hidden={!listState.empty}>{emptyText}</p>
-        <div className="companion-listing-error" id="companion-listing-error" role="alert" hidden={!listState.error}>
-          <p id="companion-listing-error-message">{errorText}</p>
-          <button className="button button-secondary" id="companion-listing-retry" type="button" onClick={() => void loadCompanionshipListings()}>Try again</button>
-        </div>
-        <div className="companion-grid" id="companion-grid" aria-live="polite">
-          {gridProfiles.map((profile) => <CompanionCard key={profile.id} profile={profile} onView={openListingDetail} />)}
-        </div>
       </section>
 
       <Dialog open={detailOpen} onClose={() => setDetailOpen(false)} id="companion-detail" className="detail-dialog companion-detail-dialog" labelledBy="companion-detail-name">

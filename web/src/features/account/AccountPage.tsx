@@ -2,7 +2,6 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { supabase } from "../../lib/supabase";
 import { useAuth } from "../../app/AuthProvider";
 import { goHome } from "../../lib/route";
-import { ProfileSection } from "./ProfileSection";
 
 type Mode = "signin" | "signup";
 type Status = { message: string; isError: boolean };
@@ -144,9 +143,9 @@ export function AccountPage() {
             {statusLine}
             <div className="account-actions">
               <a className="button button-primary" href="#top">Go to home <span className="button-arrow" aria-hidden="true">→</span></a>
+              <a className="button button-secondary" href="#profile-section">Edit your profile</a>
               <button className="button button-secondary" id="signout-button" type="button" disabled={busy} onClick={onSignout}>Sign out</button>
             </div>
-            <ProfileSection />
           </>
         ) : (
           <>

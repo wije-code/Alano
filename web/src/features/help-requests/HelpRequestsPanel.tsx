@@ -1,11 +1,10 @@
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { supabase } from "../../lib/supabase";
 import { HELP_OFFER_WORKFLOW_RELEASED } from "../../lib/flags";
 import { Dialog } from "../../lib/Dialog";
 import { emitAppEvent, errorMessage, useAppEvent } from "../../lib/events";
 import { useAuth, useUserId, getAuthUser } from "../../app/AuthProvider";
 import { useSafety } from "../../app/SafetyProvider";
-import { FeedHeading } from "../static/StaticSections";
 import {
   formatSavedRequestAmount,
   type HelpConversationRow,
@@ -40,9 +39,7 @@ const emptyMyView: MyRequestsView = {
  * The "Your requests" panel (your requests, incoming offers, help conversations), the saved
  * community requests block, and the help-request edit and chat dialogs.
  */
-/** The "Help requests from the community" section. `browse` is the community swipe feed,
- *  shown in the pink card under the saved requests. */
-export function HelpRequestsPanel({ browse }: { browse: ReactNode }) {
+export function HelpRequestsPanel() {
   const { ready } = useAuth();
   const userId = useUserId();
   const { openSafetyReport, confirmAndBlockSafetyUser } = useSafety();
@@ -724,9 +721,7 @@ export function HelpRequestsPanel({ browse }: { browse: ReactNode }) {
   });
 
   return (
-    <section className="feed-section" id="help-requests" aria-labelledby="feed-title">
-      <FeedHeading />
-      <div className="feed-layout">
+    <>
       <div className="your-requests-panel" aria-labelledby="your-requests-title">
         <h3 id="your-requests-title">Your requests</h3>
         <p className="help-unreleased" id="help-workflow-release-note">Requester offers and private help conversations are unreleased and not connected. Keep using the current interest-only flow.</p>
@@ -747,7 +742,7 @@ export function HelpRequestsPanel({ browse }: { browse: ReactNode }) {
               onBlockError={(message) => setConversationStatus(message)} />
           ))}
         </div>
-        <section className="help-conversations" aria-labelledby="help-conversations-title">
+        <section aria-labelledby="help-conversations-title" style={{ marginTop: "20px" }}>
           <h3 id="help-conversations-title">Help conversations <span>(unreleased)</span></h3>
           <p id="help-conversations-status" className="your-request-status" role="status" aria-live="polite">{conversationStatus}</p>
           <div id="help-conversation-list" className="help-conversation-list" aria-live="polite">
@@ -768,25 +763,17 @@ export function HelpRequestsPanel({ browse }: { browse: ReactNode }) {
           </div>
         </section>
       </div>
-      <div className="feed-main">
-        <section className="saved-requests-card" aria-labelledby="saved-requests-title">
-          <h3 className="card-eyebrow" id="saved-requests-title">Saved community requests</h3>
-          <p className="saved-feed-loading" id="saved-feed-loading" role="status" aria-live="polite" hidden={!savedLoading}>{savedLoadingText}</p>
-          <div className="request-grid" id="saved-request-feed" aria-live="polite">
-            {savedRows.map((request, index) => <SavedRequestCard key={index} request={request} />)}
-          </div>
-          <div className="feed-empty saved-feed-empty" id="saved-feed-empty" hidden={savedEmptyHidden}>
-            <p>{savedEmptyMessage}</p>
-          </div>
-          <div className="feed-empty saved-feed-error" id="saved-feed-error" role="alert" hidden={savedErrorHidden}>
-            <p id="saved-feed-error-message">{savedErrorMessage}</p>
-            <button className="button button-secondary" id="saved-feed-retry" type="button" onClick={() => { void loadSavedHelpRequests(); }}>Try again</button>
-          </div>
-        </section>
-        <section className="browse-card" aria-labelledby="browse-title">
-          {browse}
-        </section>
+      <p className="feed-counter">Saved community requests</p>
+      <p className="saved-feed-loading" id="saved-feed-loading" role="status" aria-live="polite" hidden={!savedLoading}>{savedLoadingText}</p>
+      <div className="request-grid" id="saved-request-feed" aria-live="polite">
+        {savedRows.map((request, index) => <SavedRequestCard key={index} request={request} />)}
       </div>
+      <div className="feed-empty saved-feed-empty" id="saved-feed-empty" hidden={savedEmptyHidden}>
+        <p>{savedEmptyMessage}</p>
+      </div>
+      <div className="feed-empty saved-feed-error" id="saved-feed-error" role="alert" hidden={savedErrorHidden}>
+        <p id="saved-feed-error-message">{savedErrorMessage}</p>
+        <button className="button button-secondary" id="saved-feed-retry" type="button" onClick={() => { void loadSavedHelpRequests(); }}>Try again</button>
       </div>
 
       <Dialog open={editOpen} onClose={() => setEditOpen(false)} id="help-request-edit-dialog" labelledBy="help-request-edit-title">
@@ -859,7 +846,7 @@ export function HelpRequestsPanel({ browse }: { browse: ReactNode }) {
           </form>
         </div>
       </Dialog>
-    </section>
+    </>
   );
 }
 
