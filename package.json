@@ -4,7 +4,7 @@
   "description": "Alano brings people together to give and receive a little help.",
   "main": "index.js",
   "scripts": {
-    "test": "node scripts/check-static.js && node --test supabase-routing.test.cjs supabase/functions/_shared/payment-domain.test.mjs supabase/functions/_shared/fee-reconciliation.test.mjs supabase/functions/_shared/safety-domain.test.mjs ui-domain.test.mjs supabase/proposals/202612030011_help_request_action_insert_rls_fix.test.mjs"
+    "test": "node scripts/check-static.js && node --test supabase-routing.test.cjs supabase/functions/_shared/payment-domain.test.mjs supabase/functions/_shared/fee-reconciliation.test.mjs supabase/functions/_shared/app-origins.test.mjs supabase/functions/_shared/safety-domain.test.mjs ui-domain.test.mjs supabase/proposals/202612030011_help_request_action_insert_rls_fix.test.mjs"
   },
   "keywords": [],
   "author": "",

@@ -1,8 +1,8 @@
 import Stripe from "npm:stripe@17.7.0";
 import { cancelCheckout as runCancel, requireTestSecret } from "../_shared/payment-domain.mjs";
-import { adminClient, authenticatedUser, corsHeaders, errorResponse, json, parseJson } from "../_shared/http.ts";
+import { adminClient, authenticatedUser, corsHeaders, errorResponse, json, parseJson, withCors } from "../_shared/http.ts";
 
-Deno.serve(async (request) => {
+Deno.serve(withCors(async (request) => {
   if (request.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (request.method !== "POST") return json({ error: "Method not allowed" }, 405);
   try {
@@ -28,4 +28,4 @@ Deno.serve(async (request) => {
   } catch (error) {
     return errorResponse(error);
   }
-});
+}));

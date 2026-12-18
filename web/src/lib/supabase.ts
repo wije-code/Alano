@@ -1,8 +1,9 @@
 import { createClient } from "@supabase/supabase-js";
 
-// Ported from ../supabase.js. Production remains unconfigured. Local
-// development may use the hosted staging client only from this exact origin.
-const approvedProductionOrigin: string | null = null;
+// Ported from ../supabase.js. The GitHub Pages site (https://wije-code.github.io/Alano/)
+// is approved to use the hosted staging project. Local development may use it
+// only from the exact localhost origin below.
+const approvedProductionOrigin: string | null = "https://wije-code.github.io";
 // The original page (../supabase.js) uses http://localhost:50585; this app runs on 3001.
 const approvedLocalStagingOrigin = "http://localhost:3001";
 

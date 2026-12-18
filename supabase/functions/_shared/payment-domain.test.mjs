@@ -219,6 +219,8 @@ test("Checkout cancellation return parameters invoke the authenticated cancellat
   assert.equal(query.get("payment"), "cancelled");
   assert.equal(query.get("order_id"), orderId);
   assert.equal(cancelUrl.hash, "#alano-payment");
+  const subpath = new URL(checkoutParameters({ id: orderId, user_id: user.id }, "https://wije-code.github.io/Alano/").success_url);
+  assert.equal(subpath.pathname, "/Alano/");
   assert.match(paymentAppSource, /params\.get\("payment"\) === "cancelled"/);
   assert.match(paymentAppSource, /test\(returnOrderId \|\| ""\)/);
   assert.match(paymentAppSource, /invokeCheckoutCancellationOnce\(returnOrderId\)/);
