@@ -150,13 +150,10 @@ export function RequestHelpSection() {
           <p className="eyebrow">You don’t have to do it alone</p>
           <h2 id="request-heading">Ask for the help you need.</h2>
           <p>Tell your community what’s going on and what would make a difference. Share only what feels comfortable.</p>
-          <div className="privacy-note">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-            <p><strong>Your request is saved to Alano</strong>Requests are stored in Supabase and may appear in the community feed for signed-in members. Please avoid including bank details or other sensitive information.</p>
-          </div>
+          <div className="privacy-note"><strong>Your request is saved to Alano</strong>Requests are stored in Supabase and may appear in the community feed for signed-in members. Please avoid including bank details or other sensitive information.</div>
         </div>
 
-        <div className="request-form-wrap">
+        <div>
           <form className="request-panel" id="assistance-form" ref={formRef} onSubmit={onSubmit} onReset={onReset}>
             <h3>Write a help request</h3>
             <div className="field">
