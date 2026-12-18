@@ -147,7 +147,7 @@ export function CommunityRequestFeed() {
   return (
     <>
       <div className="demo-feed-heading">
-        <h3>Browse community requests</h3>
+        <h3 id="browse-title">Browse community requests</h3>
         <p>These requests come from other community members. Offer Help records interest only; it is not a confirmed match and does not contact anyone or transfer money.</p>
       </div>
       <p className={"feed-status" + (feed.feedStatus.tone ? " " + feed.feedStatus.tone : "")} id="feed-status" role="status" aria-live="polite">{feed.feedStatus.text}</p>
@@ -239,10 +239,12 @@ export function ActivitySection() {
   return (
     <section className="activity-section" id="my-activity" aria-labelledby="activity-title">
       <div className="activity-heading">
-        <p className="eyebrow">Your Alano journey</p>
-        <h2 id="activity-title">My Activity</h2>
-        <p>Select an activity item to revisit its request. Your Offer Help and Pass actions are saved to your account. An offer records interest only; no one is contacted and no money is transferred.</p>
-        <a className="button button-secondary activity-browse" href="#request-feed">Browse requests <span className="button-arrow" aria-hidden="true">↑</span></a>
+        <div>
+          <p className="eyebrow">Your Alano journey</p>
+          <h2 id="activity-title">My Activity</h2>
+          <p>Select an activity item to revisit its request. Your Offer Help and Pass actions are saved to your account. An offer records interest only; no one is contacted and no money is transferred.</p>
+        </div>
+        <a className="button button-light activity-browse" href="#request-feed">Browse requests <span className="button-arrow" aria-hidden="true">↑</span></a>
       </div>
       <p className={"profile-feedback" + (feed.activityStatus.isError ? " is-error" : "")} id="activity-status" role="status" aria-live="polite">{feed.activityStatus.message}</p>
       <button className="button button-secondary" id="activity-retry" type="button" hidden={!feed.activityStatus.showRetry} onClick={feed.onActivityRetry}>Retry loading activity</button>
