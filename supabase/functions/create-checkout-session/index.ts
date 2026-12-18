@@ -1,8 +1,9 @@
 import Stripe from "npm:stripe@17.7.0";
 import { getOrCreateCheckout, requireTestSecret, requireUser, validateRequestId } from "../_shared/payment-domain.mjs";
-import { adminClient, authenticatedUser, corsHeaders, errorResponse, json, parseJson } from "../_shared/http.ts";
+import { adminClient, authenticatedUser, corsHeaders, errorResponse, json, parseJson, configuredAppOrigins, withCors } from "../_shared/http.ts";
+import { selectAppBaseUrl } from "../_shared/app-origins.mjs";
 
-Deno.serve(async (request) => {
+Deno.serve(withCors(async (request) => {
   if (request.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (request.method !== "POST") return json({ error: "Method not allowed" }, 405);
   try {
@@ -12,8 +13,8 @@ Deno.serve(async (request) => {
     const requestId = validateRequestId(body.request_id);
     const admin = adminClient();
     const stripe = new Stripe(requireTestSecret(Deno.env.get("STRIPE_SECRET_KEY") ?? ""));
-    const appBaseUrl = Deno.env.get("ALANO_APP_ORIGIN");
-    if (!appBaseUrl) throw new Error("ALANO_APP_ORIGIN is not configured");
+    // Return to whichever allowed app (localhost, GitHub Pages, …) started checkout.
+    const appBaseUrl = selectAppBaseUrl(configuredAppOrigins(), request.headers.get("Origin"));
     const checkout = await getOrCreateCheckout({ user, requestId, appBaseUrl, stripe, store: {
       async getOrCreatePendingOrder(userId: string, idempotencyRequestId: string): Promise<{
         id: string; user_id: string; amount: number; currency: string; status: string;
@@ -51,4 +52,4 @@ Deno.serve(async (request) => {
   } catch (error) {
     return errorResponse(error);
   }
-});
+}));

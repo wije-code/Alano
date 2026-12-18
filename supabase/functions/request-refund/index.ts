@@ -1,6 +1,6 @@
 import Stripe from "npm:stripe@17.7.0";
 import { requestRefund as runRefund, requireTestSecret, validateRequestId } from "../_shared/payment-domain.mjs";
-import { adminClient, authenticatedUser, corsHeaders, errorResponse, json, parseJson } from "../_shared/http.ts";
+import { adminClient, authenticatedUser, corsHeaders, errorResponse, json, parseJson, withCors } from "../_shared/http.ts";
 
 type RefundReservationInput = { userId: string; orderId: string; requestId: string; amount: number };
 type RefundReservation = {
@@ -13,7 +13,7 @@ type RefundReservation = {
   createdAt: string;
 };
 
-Deno.serve(async (request) => {
+Deno.serve(withCors(async (request) => {
   if (request.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (request.method !== "POST") return json({ error: "Method not allowed" }, 405);
   try {
@@ -59,4 +59,4 @@ Deno.serve(async (request) => {
   } catch (error) {
     return errorResponse(error);
   }
-});
+}));

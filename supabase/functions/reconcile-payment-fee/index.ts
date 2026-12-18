@@ -1,9 +1,9 @@
 import Stripe from "npm:stripe@17.7.0";
 import { FeeReconciliationError, reconcilePaymentFee } from "../_shared/fee-reconciliation.mjs";
 import { requireTestSecret } from "../_shared/payment-domain.mjs";
-import { adminClient, authenticatedUser, corsHeaders, json, parseJson } from "../_shared/http.ts";
+import { adminClient, authenticatedUser, corsHeaders, json, parseJson, withCors } from "../_shared/http.ts";
 
-Deno.serve(async (request) => {
+Deno.serve(withCors(async (request) => {
   if (request.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (request.method !== "POST") return json({ error: "Method not allowed" }, 405);
 
@@ -60,4 +60,4 @@ Deno.serve(async (request) => {
     // Provider and database errors may contain identifiers or request details; do not return or log them.
     return json({ error: "Fee reconciliation could not be completed" }, 500);
   }
-});
+}));

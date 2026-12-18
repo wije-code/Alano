@@ -3,7 +3,7 @@ import {
   applyVerifiedEvent, classifyStripeEvent, requireTestSecret,
   retrievePaymentBalanceTransaction
 } from "../_shared/payment-domain.mjs";
-import { adminClient, corsHeaders, json } from "../_shared/http.ts";
+import { adminClient, corsHeaders, json, withCors } from "../_shared/http.ts";
 
 type StripeEventAction =
   | { kind: "paid"; orderId: string; userId: string; sessionId: string; paymentIntentId: string; amount: number; currency: string }
@@ -11,7 +11,7 @@ type StripeEventAction =
   | { kind: "refund"; paymentIntentId: string; refundId: string; reservationId: string | null; amount: number; status: string; eventCreated: number }
   | { kind: "ignored"; reason?: string };
 
-Deno.serve(async (request) => {
+Deno.serve(withCors(async (request) => {
   if (request.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (request.method !== "POST") return json({ error: "Method not allowed" }, 405);
   const signature = request.headers.get("Stripe-Signature");
@@ -80,4 +80,4 @@ Deno.serve(async (request) => {
     // A non-2xx response lets Stripe retry transient API/database failures.
     return json({ error: "Webhook event processing failed" }, 500);
   }
-});
+}));

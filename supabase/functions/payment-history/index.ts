@@ -1,6 +1,6 @@
-import { adminClient, authenticatedUser, corsHeaders, errorResponse, json } from "../_shared/http.ts";
+import { adminClient, authenticatedUser, corsHeaders, errorResponse, json, withCors } from "../_shared/http.ts";
 
-Deno.serve(async (request) => {
+Deno.serve(withCors(async (request) => {
   if (request.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (request.method !== "GET") return json({ error: "Method not allowed" }, 405);
   try {
@@ -41,4 +41,4 @@ Deno.serve(async (request) => {
   } catch (error) {
     return errorResponse(error);
   }
-});
+}));

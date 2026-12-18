@@ -111,6 +111,7 @@ export function checkoutParameters(order, appBaseUrl) {
   if (base.protocol !== "https:" && base.hostname !== "localhost") {
     throw new Error("APP_BASE_URL must use HTTPS");
   }
+  const appRoot = `${base.origin}${base.pathname.endsWith("/") ? base.pathname : `${base.pathname}/`}`;
   return {
     mode: "payment",
     line_items: [{ price_data: {
@@ -121,8 +122,10 @@ export function checkoutParameters(order, appBaseUrl) {
     client_reference_id: order.user_id,
     metadata: { order_id: order.id, user_id: order.user_id },
     payment_intent_data: { metadata: { order_id: order.id, user_id: order.user_id } },
-    success_url: `${base.origin}/?payment=success&session_id={CHECKOUT_SESSION_ID}#alano-payment`,
-    cancel_url: `${base.origin}/?payment=cancelled&order_id=${encodeURIComponent(order.id)}#alano-payment`
+    // Keep the base URL's path so an app served from a subpath (e.g. GitHub Pages
+    // at /Alano/) gets its own page back.
+    success_url: `${appRoot}?payment=success&session_id={CHECKOUT_SESSION_ID}#alano-payment`,
+    cancel_url: `${appRoot}?payment=cancelled&order_id=${encodeURIComponent(order.id)}#alano-payment`
   };
 }
 

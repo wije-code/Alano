@@ -36,3 +36,19 @@ anything else is refused (production is not configured yet).
 Sections no longer call each other directly: they emit `help-requests-changed`
 or `alano-blocked` (see `src/lib/events.ts`), and each feature reloads itself
 when the signed-in account changes.
+
+## Deploy to GitHub Pages
+
+`.github/workflows/deploy-pages.yml` builds `web/` and publishes it on every
+push to `main`, at `https://<owner>.github.io/<repo>/` (here
+https://wije-code.github.io/Alano/). One-time setup:
+
+1. GitHub → Settings → Pages → Build and deployment → Source: **GitHub Actions**.
+2. Supabase (staging) → Edge Functions → Secrets: set
+   `ALANO_APP_ORIGINS=http://localhost:50585,http://localhost:3001,https://wije-code.github.io/Alano/`
+   and redeploy the functions (`supabase functions deploy`). This allows CORS
+   from each listed site and sends Stripe Checkout back to the site that
+   started it. Without it the functions fall back to `ALANO_APP_ORIGIN`.
+3. Supabase → Authentication → URL Configuration → Redirect URLs: add
+   `https://wije-code.github.io/Alano/` (and `http://localhost:3001/`), so
+   sign-up confirmation emails can return there.

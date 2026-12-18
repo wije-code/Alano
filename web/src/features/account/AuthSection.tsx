@@ -36,7 +36,8 @@ export function AuthSection() {
         result = await supabase.auth.signUp({
           email: signupEmail.trim(),
           password: signupPassword.current?.value ?? "",
-          options: { emailRedirectTo: window.location.origin }
+          // BASE_URL keeps the /Alano/ path on GitHub Pages.
+          options: { emailRedirectTo: new URL(import.meta.env.BASE_URL, window.location.origin).href }
         });
       } finally {
         if (signupPassword.current) signupPassword.current.value = "";
