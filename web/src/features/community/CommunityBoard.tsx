@@ -342,10 +342,16 @@ export function CommunityBoard() {
   return (
     <section className="community-posts-section" id="community" aria-labelledby="community-posts-title">
       <div className="community-posts-heading">
-        <div><p className="eyebrow">A little space to share</p><h2 id="community-posts-title">Community board</h2></div>
-        <button className="button button-secondary" id="safety-manage-blocks" type="button" onClick={openBlockedAccounts}>Manage blocked accounts</button>
+        <div>
+          <p className="eyebrow">A little space to share</p>
+          <h2 id="community-posts-title">Community board</h2>
+          <p className="community-post-status" id="community-post-status" role="status" aria-live="polite">{status}</p>
+        </div>
+        <button className="button button-secondary" id="safety-manage-blocks" type="button" onClick={openBlockedAccounts}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M5.6 5.6l12.8 12.8"></path></svg>
+          Manage blocked accounts
+        </button>
       </div>
-      <p className="community-post-status" id="community-post-status" role="status" aria-live="polite">{status}</p>
       <div className="companion-listing-error" id="community-post-error" role="alert" hidden={loadError === null}>
         <p id="community-post-error-message">{loadError ?? "Community posts are unavailable."}</p>
         <button className="button button-secondary" id="community-post-retry" type="button" onClick={() => { void loadCommunityPosts(); }}>Try again</button>

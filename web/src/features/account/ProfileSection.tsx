@@ -112,7 +112,7 @@ export function ProfileSection() {
       <h2 id="profile-section-title">Your profile</h2>
       <p className="profile-section-intro">This profile belongs to your signed-in account.</p>
       <p className={"profile-feedback" + (feedback.isError ? " is-error" : "")} id="profile-feedback" role="status" aria-live="polite">{feedback.message}</p>
-      <form className="request-panel" id="profile-form" hidden={!loaded} onSubmit={onSubmit}>
+      <form className="profile-form" id="profile-form" hidden={!loaded} onSubmit={onSubmit}>
         <div className="field">
           <label htmlFor="profile-display-name">Display name</label>
           <input id="profile-display-name" name="display_name" type="text" autoComplete="nickname"

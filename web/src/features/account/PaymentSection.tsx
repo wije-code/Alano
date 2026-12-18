@@ -141,22 +141,31 @@ export function PaymentSection() {
   };
 
   return (
-    <section id="alano-payment" className="request-panel" aria-labelledby="alano-payment-title">
-      <h2 id="alano-payment-title">Alano service</h2>
-      <p>Purchase the Alano service for £10.00. This payment is for a service provided by Alano and is separate from community help requests.</p>
-      <button className="button button-primary" id="alano-checkout-button" type="button" disabled={checkoutBusy} onClick={startCheckout}>
-        Continue to secure checkout
-      </button>
-      <p id="alano-payment-status" role="status" aria-live="polite">{status}</p>
-      <div className="payment-history-heading">
-        <h3>Your Alano payments</h3>
-        <button className="button button-secondary" id="alano-payment-refresh" type="button" onClick={() => loadSafely()}>Refresh</button>
+    <section id="alano-payment" className="payment-section" aria-labelledby="alano-payment-title">
+      <div className="payment-info">
+        <p className="eyebrow">Support Alano</p>
+        <h2 id="alano-payment-title">Alano service</h2>
+        <p className="payment-intro">Purchase the Alano service for £10.00. This payment is for a service provided by Alano and is separate from community help requests.</p>
+        <p className="payment-status" id="alano-payment-status" role="status" aria-live="polite">{status}</p>
+        <div className="payment-history-heading">
+          <h3>Your Alano payments</h3>
+          <button className="button button-secondary" id="alano-payment-refresh" type="button" onClick={() => loadSafely()}>Refresh</button>
+        </div>
+        <div className="payment-history" id="alano-payment-history" aria-live="polite">
+          {orders.map((order) => (
+            <OrderCard key={order.id} order={order} onStatus={setStatus}
+              onReload={(ownerId) => loadHistory(ownerId)} ownerId={historyOwner.current} />
+          ))}
+        </div>
       </div>
-      <div id="alano-payment-history" aria-live="polite">
-        {orders.map((order) => (
-          <OrderCard key={order.id} order={order} onStatus={setStatus}
-            onReload={(ownerId) => loadHistory(ownerId)} ownerId={historyOwner.current} />
-        ))}
+      <div className="payment-price">
+        <div>
+          <span className="payment-price-label">Price</span>
+          <strong className="payment-price-amount">£10.00</strong>
+        </div>
+        <button className="button button-light button-block" id="alano-checkout-button" type="button" disabled={checkoutBusy} onClick={startCheckout}>
+          Continue to secure checkout
+        </button>
       </div>
     </section>
   );
@@ -213,7 +222,7 @@ function OrderCard({ order, ownerId, onStatus, onReload }: {
   };
 
   return (
-    <article className="request-panel">
+    <article className="order-card">
       <p>£{pounds(order.amount)} · {order.status} · refunded £{pounds(order.refunded_amount)} · pending refund £{pounds(pendingRefund)}</p>
       {order.status === "paid" && (
         <p className="payment-fee-status">
@@ -228,11 +237,11 @@ function OrderCard({ order, ownerId, onStatus, onReload }: {
         <button type="button" className="button button-secondary" disabled={cancelBusy} onClick={cancel}>Cancel checkout</button>
       )}
       {order.status === "paid" && order.refundable_amount > 0 && (
-        <form onSubmit={requestRefund}>
+        <form className="refund-form" onSubmit={requestRefund}>
           <label>{refundLabel}</label>
           <input type="number" min="0.01" max={pounds(order.refundable_amount)} step="0.01" required aria-label={refundLabel}
             value={refundAmount} onChange={(e) => setRefundAmount(e.target.value)} />
-          <button type="submit" disabled={refundBusy}>Request refund</button>
+          <button className="button button-secondary" type="submit" disabled={refundBusy}>Request refund</button>
         </form>
       )}
     </article>
