@@ -9,7 +9,6 @@ import { ActivitySection, CommunityRequestFeed, RequestFeedProvider } from "../f
 import { CompanionshipSection } from "../features/companionship/Companionship";
 import { CommunityBoard } from "../features/community/CommunityBoard";
 import { useRoute } from "../lib/route";
-import { FeedbackWidget } from "../features/feedback/FeedbackWidget";
 
 /** Home follows the Main artboard on the design canvas; log in and sign up live
  *  on their own page at #/account (the Auth artboard). */
@@ -41,7 +40,6 @@ export function App() {
               </main>
             )}
             <Footer />
-            {route === "home" && <FeedbackWidget />}
           </div>
         </RequestFeedProvider>
       </SafetyProvider>
